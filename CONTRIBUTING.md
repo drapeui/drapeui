@@ -4,10 +4,10 @@ Thanks for helping! This guide gets you from clone to pull request.
 
 ## Ways to help
 
-- **Share an idea or a question** in [Discussions](https://github.com/drapeui/drapeui/discussions).
-- **Fix a bug or build a feature.** Look for [`good first issue`](https://github.com/drapeui/drapeui/labels/good%20first%20issue) and [`help wanted`](https://github.com/drapeui/drapeui/labels/help%20wanted).
+- **Share an idea or a question** in [Discussions](https://github.com/poyrazavsever/drapeui/discussions).
+- **Fix a bug or build a feature.** Look for [`good first issue`](https://github.com/poyrazavsever/drapeui/labels/good%20first%20issue) and [`help wanted`](https://github.com/poyrazavsever/drapeui/labels/help%20wanted).
 - **Add a design to the gallery.** See [Add a design](#add-a-design) below.
-- **See what's planned.** Everything before the first release is in [the v0.1 roadmap](https://github.com/drapeui/drapeui/issues/36).
+- **See what's planned.** Everything before the first release is in [the v0.1 roadmap](https://github.com/poyrazavsever/drapeui/issues/36).
 
 Planning something bigger? Open an issue first so we can agree on the approach before you write a lot of code.
 
@@ -16,7 +16,7 @@ Planning something bigger? Open an issue first so we can agree on the approach b
 You need [Node.js](https://nodejs.org) 22 or newer and [pnpm](https://pnpm.io) 10.
 
 ```sh
-git clone https://github.com/drapeui/drapeui.git
+git clone https://github.com/poyrazavsever/drapeui.git
 cd drapeui
 pnpm install
 ```
@@ -52,11 +52,11 @@ assets/     brand files
 
 Designs live in [`designs/`](designs), one folder each, and anyone can add one.
 
-1. Propose it with the [design submission form](https://github.com/drapeui/drapeui/issues/new?template=design_submission.yml) if you'd like feedback first.
+1. Propose it with the [design submission form](https://github.com/poyrazavsever/drapeui/issues/new?template=design_submission.yml) if you'd like feedback first.
 2. Add `designs/<name>/DESIGN.md`, following [the gallery rules](designs/README.md#add-a-design).
 3. Try it on the showcase app: `pnpm --filter @drapeui/showcase try-designs <name>` builds it with your design and saves light and dark screenshots in `apps/showcase/screenshots/`.
 4. Open a pull request. No changeset is needed for designs.
 
 ## Code of conduct
 
-Everyone here follows the [Code of Conduct](https://github.com/drapeui/.github/blob/main/CODE_OF_CONDUCT.md).
+Everyone here follows the [Code of Conduct](https://github.com/poyrazavsever/.github/blob/main/CODE_OF_CONDUCT.md).

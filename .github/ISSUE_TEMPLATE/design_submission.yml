@@ -6,7 +6,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        Thanks for sharing a design! Read [the gallery rules](https://github.com/drapeui/drapeui/tree/main/designs#add-a-design) first; it takes two minutes.
+        Thanks for sharing a design! Read [the gallery rules](https://github.com/poyrazavsever/drapeui/tree/main/designs#add-a-design) first; it takes two minutes.
   - type: input
     id: name
     attributes:

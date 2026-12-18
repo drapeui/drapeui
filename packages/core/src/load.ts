@@ -4,7 +4,8 @@ import { resolve } from "node:path";
 import { DrapeError } from "./errors.js";
 
 /** Where gallery designs are served from: `designs/<name>/DESIGN.md` in the main repository. */
-export const GALLERY_BASE_URL = "https://raw.githubusercontent.com/drapeui/drapeui/main/designs";
+export const GALLERY_BASE_URL =
+  "https://raw.githubusercontent.com/poyrazavsever/drapeui/main/designs";
 
 /** DESIGN.md files are small; anything bigger is almost certainly the wrong file. */
 export const MAX_DESIGN_BYTES = 1024 * 1024;

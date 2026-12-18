@@ -102,4 +102,4 @@ Would drape Terminal over app/globals.css
 | `sorbet` | Playful pastels, raspberry buttons, big friendly curves |
 | `terminal` | Crisp dark monospace, phosphor green, dense |
 
-Each one is at `https://github.com/drapeui/drapeui/tree/main/designs/<name>`. They make good starting points for a custom DESIGN.md.
+Each one is at `https://github.com/poyrazavsever/drapeui/tree/main/designs/<name>`. They make good starting points for a custom DESIGN.md.

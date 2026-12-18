@@ -12,7 +12,7 @@ Every design has motion tokens, passes the contrast checks and is MIT licensed.
 
 Got a look you love? Share it.
 
-1. **Propose it** with the [design submission form](https://github.com/drapeui/drapeui/issues/new?template=design_submission.yml). This step is optional, but it's the fastest way to get feedback before you write the whole file.
+1. **Propose it** with the [design submission form](https://github.com/poyrazavsever/drapeui/issues/new?template=design_submission.yml). This step is optional, but it's the fastest way to get feedback before you write the whole file.
 2. **Add a folder** `designs/<name>/` with a `DESIGN.md`. A `preview.png` of an app wearing the design is welcome too.
 3. **Try it** on [the showcase app](../apps/showcase): `pnpm --filter @drapeui/showcase try-designs <name>` builds it with your design and saves light and dark screenshots. Or apply it to your own shadcn/ui app with `npx drapeui apply ./designs/<name>/DESIGN.md`.
 4. **Open a pull request.** CI checks the design (see below).

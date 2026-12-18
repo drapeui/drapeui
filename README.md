@@ -8,9 +8,9 @@
 <h3 align="center">Drape any design over your app. It just fits.</h3>
 
 <p align="center">
-  <a href="https://github.com/drapeui/drapeui/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/drapeui/drapeui/actions/workflows/ci.yml/badge.svg"></a>
+  <a href="https://github.com/poyrazavsever/drapeui/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/poyrazavsever/drapeui/actions/workflows/ci.yml/badge.svg"></a>
   <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-1E6BF0"></a>
-  <a href="https://github.com/drapeui/drapeui/labels/good%20first%20issue"><img alt="Good first issues" src="https://img.shields.io/github/issues/drapeui/drapeui/good%20first%20issue?label=good%20first%20issues&color=5CDFD5"></a>
+  <a href="https://github.com/poyrazavsever/drapeui/labels/good%20first%20issue"><img alt="Good first issues" src="https://img.shields.io/github/issues/poyrazavsever/drapeui/good%20first%20issue?label=good%20first%20issues&color=5CDFD5"></a>
 </p>
 
 <p align="center">
@@ -26,7 +26,7 @@ npx drapeui apply harbor
 ```
 
 > [!NOTE]
-> drapeui is heading for its first release. Follow [the v0.1 roadmap](https://github.com/drapeui/drapeui/issues/36) to see what's left, or pick something up.
+> drapeui is heading for its first release. Follow [the v0.1 roadmap](https://github.com/poyrazavsever/drapeui/issues/36) to see what's left, or pick something up.
 
 ## Apply a design
 
@@ -117,20 +117,20 @@ The drapeui [Agent Skill](skills/drapeui) teaches your agent when to reach for d
 **Claude Code**
 
 ```
-/plugin install drapeui --marketplace drapeui/drapeui
+/plugin install drapeui --marketplace poyrazavsever/drapeui
 ```
 
-On older versions, add the marketplace first: `/plugin marketplace add drapeui/drapeui`, then `/plugin install drapeui@drapeui`.
+On older versions, add the marketplace first: `/plugin marketplace add poyrazavsever/drapeui`, then `/plugin install drapeui@drapeui`.
 
 **Other agents** (Codex, Cursor, Gemini CLI, GitHub Copilot and anything that reads [Agent Skills](https://agentskills.io))
 
 ```sh
-npx skills add drapeui/drapeui
+npx skills add poyrazavsever/drapeui
 ```
 
 Or copy [`skills/drapeui`](skills/drapeui) into your project's `.agents/skills/` (or `.claude/skills/`) folder.
 
-**Motion recipes.** A second skill, [`skills/drapeui-motion`](skills/drapeui-motion), is a cookbook of 23 effects: text reveals, counters, magnetic and shimmering buttons, tilting and spotlight cards, scroll reveals, parallax, aurora and grain backgrounds. Your agent copies the component and tunes it to your design, so it feels calm, lively or springy to match. See them live on the showcase app's `/motion` page. It installs with the plugin, or with `npx skills add drapeui/drapeui`.
+**Motion recipes.** A second skill, [`skills/drapeui-motion`](skills/drapeui-motion), is a cookbook of 23 effects: text reveals, counters, magnetic and shimmering buttons, tilting and spotlight cards, scroll reveals, parallax, aurora and grain backgrounds. Your agent copies the component and tunes it to your design, so it feels calm, lively or springy to match. See them live on the showcase app's `/motion` page. It installs with the plugin, or with `npx skills add poyrazavsever/drapeui`.
 
 **`llms.txt`.** A short, current map of the project for language models.
 
@@ -162,7 +162,7 @@ const css = renderShadcnCss(mapToShadcn(design.system));
 
 ## Contributing
 
-We'd love your help, and you don't have to write code to give it. Pick a [`good first issue`](https://github.com/drapeui/drapeui/labels/good%20first%20issue), add a design to the gallery, or say hi in [Discussions](https://github.com/drapeui/drapeui/discussions). The [contributing guide](CONTRIBUTING.md) gets you from clone to pull request.
+We'd love your help, and you don't have to write code to give it. Pick a [`good first issue`](https://github.com/poyrazavsever/drapeui/labels/good%20first%20issue), add a design to the gallery, or say hi in [Discussions](https://github.com/poyrazavsever/drapeui/discussions). The [contributing guide](CONTRIBUTING.md) gets you from clone to pull request.
 
 ## License
 

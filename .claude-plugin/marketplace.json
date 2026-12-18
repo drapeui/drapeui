@@ -2,8 +2,8 @@
   "name": "drapeui",
   "description": "drapeui: apply a DESIGN.md to your shadcn/ui app, from your coding agent.",
   "owner": {
-    "name": "drapeui",
-    "url": "https://github.com/drapeui"
+    "name": "Poyraz Avsever",
+    "url": "https://github.com/poyrazavsever"
   },
   "plugins": [
     {
