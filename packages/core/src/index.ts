@@ -9,6 +9,15 @@ export {
   toGamut,
   toHex,
 } from "./color.js";
+export {
+  type ButtonSizes,
+  type ComponentKind,
+  type ComponentPlan,
+  type ComponentStyle,
+  mapComponents,
+  readButtonSizes,
+  renderComponentCss,
+} from "./components.js";
 export { DrapeError, type DrapeErrorCode } from "./errors.js";
 export {
   type CatalogFont,

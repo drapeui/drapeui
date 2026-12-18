@@ -8,10 +8,11 @@ const harbor = resolve(import.meta.dirname, "../../core/test/fixtures/harbor.md"
 const broken = resolve(import.meta.dirname, "../../core/test/fixtures/broken-ref.md");
 
 // Copied file by file: fs.cpSync crashes Node 24 on Windows when the path has non-ASCII letters.
-const FIXTURE = ["app/globals.css", "components.json", "package.json"];
+const FIXTURE = ["app/globals.css", "components.json", "package.json", "components/ui/button.tsx"];
 function project() {
   const dir = mkdtempSync(join(tmpdir(), "drapeui-cli-"));
   mkdirSync(join(dir, "app"));
+  mkdirSync(join(dir, "components/ui"), { recursive: true });
   for (const file of FIXTURE) {
     writeFileSync(
       join(dir, file),
@@ -91,6 +92,23 @@ describe("apply", () => {
     const result = await apply(harbor, { cwd: dir, write: false });
     expect(result.after).not.toBe(before);
     expect(readFileSync(join(dir, "app/globals.css"), "utf8")).toBe(before);
+  });
+
+  it("sizes the project's own buttons from the design's component tokens", async () => {
+    const dir = project();
+    const design = join(dir, "chunky.md");
+    writeFileSync(
+      design,
+      readFileSync(harbor, "utf8").replace(
+        /( {4}rounded: "\{rounded\.md\}")(\r?\n)/,
+        "$1$2    height: 48px$2",
+      ),
+    );
+    const result = await apply(design, { cwd: dir });
+    expect(result.project.buttonFile?.replace(/\\/g, "/")).toMatch(/components\/ui\/button\.tsx$/);
+    const css = readFileSync(join(dir, "app/globals.css"), "utf8");
+    expect(css).toContain('[data-slot="button"].h-8 {\n  height: 48px;');
+    expect(css).toContain('[data-slot="button"].h-7 {\n  height: 42px;');
   });
 
   it("refuses a design with errors", async () => {

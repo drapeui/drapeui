@@ -21,6 +21,8 @@ export interface Project {
   foundBy: "components.json" | "guess";
   /** Dependencies and devDependencies from package.json. */
   dependencies: Set<string>;
+  /** The project's shadcn button component, if drapeui found it. */
+  buttonFile: string | undefined;
 }
 
 export async function findProject(cwd: string): Promise<Project> {
@@ -45,7 +47,31 @@ export async function findProject(cwd: string): Promise<Project> {
     );
   }
 
-  return { root, stylesheet, foundBy: fromConfig ? "components.json" : "guess", dependencies };
+  return {
+    root,
+    stylesheet,
+    foundBy: fromConfig ? "components.json" : "guess",
+    dependencies,
+    buttonFile: await findButton(root),
+  };
+}
+
+/** shadcn's button.tsx, through components.json's `aliases.ui` or the usual folders. */
+async function findButton(root: string): Promise<string | undefined> {
+  const folders = ["components/ui", "src/components/ui"];
+  const config = join(root, "components.json");
+  if (existsSync(config)) {
+    try {
+      const ui = JSON.parse(await readFile(config, "utf8")).aliases?.ui;
+      if (typeof ui === "string") {
+        const path = ui.replace(/^[@~#]\//, "");
+        folders.unshift(path, `src/${path}`);
+      }
+    } catch {
+      // Already reported by stylesheetFromComponentsJson.
+    }
+  }
+  return folders.map((f) => join(root, f, "button.tsx")).find(existsSync);
 }
 
 async function stylesheetFromComponentsJson(root: string): Promise<string | undefined> {
