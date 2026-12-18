@@ -25,6 +25,14 @@ export {
   renderFontCss,
 } from "./fonts/fonts.js";
 export {
+  mapTypeScale,
+  renderTypeScaleCss,
+  TEXT_STEPS,
+  type TextStep,
+  type TextStyle,
+  type TypeScale,
+} from "./fonts/scale.js";
+export {
   type DesignSource,
   GALLERY_BASE_URL,
   type LoadedDesign,

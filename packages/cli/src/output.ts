@@ -46,6 +46,9 @@ export function summarize(r: ApplyResult): string {
   ];
   lines.push(`  ${dim("Fonts  ")}  ${fonts.join(" · ")} ${dim(`· ${loader}`)}`);
 
+  const type = typeLine(r);
+  if (type) lines.push(`  ${dim("Type   ")}  ${type}`);
+
   if (r.fontLoader === "google" && r.missingPackages.length > 0) {
     lines.push(
       "",
@@ -60,4 +63,17 @@ export function summarize(r: ApplyResult): string {
     );
   }
   return lines.join("\n");
+}
+
+/** "body 17px · headings 700, -0.02em" */
+function typeLine(r: ApplyResult): string | undefined {
+  const { steps } = r.typeScale;
+  const parts: string[] = [];
+  if (steps.base?.size) parts.push(`body ${Number.parseFloat(steps.base.size) * 16}px`);
+  const heading = Object.values(steps).find((s) => s.from === "heading" || (s.weight && s.size));
+  if (heading) {
+    const traits = [heading.weight, heading.letterSpacing].filter(Boolean).join(", ");
+    if (traits) parts.push(`headings ${traits}`);
+  }
+  return parts.length ? parts.join(" · ") : undefined;
 }

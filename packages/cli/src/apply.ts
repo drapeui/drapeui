@@ -10,13 +10,16 @@ import {
   mapFonts,
   mapMotion,
   mapToShadcn,
+  mapTypeScale,
   type ResolvedDesign,
   renderFontCss,
   renderMotionCss,
   renderShadcnCss,
+  renderTypeScaleCss,
   resolveDesign,
   SHADCN_COLOR_VARS,
   type ShadcnTheme,
+  type TypeScale,
 } from "@drapeui/core";
 import { CliError } from "./errors.js";
 import { backup, type HistoryEntry } from "./history.js";
@@ -46,6 +49,7 @@ export interface ApplyResult {
   theme: ShadcnTheme;
   motion: MotionTheme;
   fonts: FontPlan;
+  typeScale: TypeScale;
   fontLoader: FontLoader;
   /** Fontsource packages the design's fonts need. */
   fontPackages: string[];
@@ -88,6 +92,7 @@ export async function apply(input: string, options: ApplyOptions = {}): Promise<
   const theme = mapToShadcn(design.system);
   const motion = mapMotion(design);
   const fonts = mapFonts(design);
+  const typeScale = mapTypeScale(design);
 
   const fontPackages = renderFontCss(fonts, "fontsource").packages;
   const missingPackages = fontPackages.filter((p) => !project.dependencies.has(p));
@@ -99,7 +104,14 @@ export async function apply(input: string, options: ApplyOptions = {}): Promise<
   const before = await readFile(project.stylesheet, "utf8");
   const result = writeDrapeCss(before, {
     imports: fontCss.imports,
-    css: [renderShadcnCss(theme), renderMotionCss(motion), fontCss.css].join("\n"),
+    css: [
+      renderShadcnCss(theme),
+      renderMotionCss(motion),
+      fontCss.css,
+      renderTypeScaleCss(typeScale),
+    ]
+      .filter(Boolean)
+      .join("\n"),
     variables: [...SHADCN_COLOR_VARS, "radius"],
   });
 
@@ -127,6 +139,7 @@ export async function apply(input: string, options: ApplyOptions = {}): Promise<
     theme,
     motion,
     fonts,
+    typeScale,
     fontLoader,
     fontPackages,
     missingPackages,
