@@ -6,7 +6,7 @@ Thanks for helping! This guide gets you from clone to pull request.
 
 - **Share an idea or a question** in [Discussions](https://github.com/drapeui/drapeui/discussions).
 - **Fix a bug or build a feature.** Look for [`good first issue`](https://github.com/drapeui/drapeui/labels/good%20first%20issue) and [`help wanted`](https://github.com/drapeui/drapeui/labels/help%20wanted).
-- **Add a design to the gallery.** See [`designs/`](designs).
+- **Add a design to the gallery.** See [Add a design](#add-a-design) below.
 - **See what's planned.** Everything before the first release is in [the v0.1 roadmap](https://github.com/drapeui/drapeui/issues/36).
 
 Planning something bigger? Open an issue first so we can agree on the approach before you write a lot of code.
@@ -47,6 +47,15 @@ assets/     brand files
 - Run `pnpm check`, `pnpm typecheck` and `pnpm test` before you push. CI runs them too.
 - If your change affects a published package, add a changeset with `pnpm changeset`.
 - Fill in the pull request template: what changed, why, and how you checked it.
+
+## Add a design
+
+Designs live in [`designs/`](designs), one folder each, and anyone can add one.
+
+1. Propose it with the [design submission form](https://github.com/drapeui/drapeui/issues/new?template=design_submission.yml) if you'd like feedback first.
+2. Add `designs/<name>/DESIGN.md`, following [the gallery rules](designs/README.md#add-a-design).
+3. Try it with `npx drapeui apply ./designs/<name>/DESIGN.md --dry-run`.
+4. Open a pull request. No changeset is needed for designs.
 
 ## Code of conduct
 
