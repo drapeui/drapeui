@@ -10,32 +10,125 @@
 <p align="center">
   <a href="https://github.com/drapeui/drapeui/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/drapeui/drapeui/actions/workflows/ci.yml/badge.svg"></a>
   <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-1E6BF0"></a>
+  <a href="https://github.com/drapeui/drapeui/labels/good%20first%20issue"><img alt="Good first issues" src="https://img.shields.io/github/issues/drapeui/drapeui/good%20first%20issue?label=good%20first%20issues&color=5CDFD5"></a>
 </p>
 
-Found a design you love? drapeui reads its `DESIGN.md` and dresses your app in it: real theme, real motion, real components. One command, and your app looks the part.
+Found a design you love? drapeui reads its `DESIGN.md` and dresses your shadcn/ui app in it: colours for light and dark mode, corner radius, motion and fonts. One command, and your app looks the part.
+
+```sh
+npx drapeui apply harbor
+```
 
 > [!NOTE]
-> drapeui is in early development. There's nothing to install yet. Star or watch the repo to follow along.
+> drapeui is heading for its first release. Follow [the v0.1 roadmap](https://github.com/drapeui/drapeui/issues/36) to see what's left, or pick something up.
 
-## What it will do
+## Apply a design
 
-- **Apply a design with one command.** `npx drapeui apply <design>` turns a `DESIGN.md` into theme tokens, motion presets and components in your project.
-- **Share designs in a community gallery.** Every design is a plain `DESIGN.md` in [`designs/`](designs), checked for contrast before it lands.
-- **Work with your coding agent.** An Agent Skill, a shadcn-compatible registry and `llms.txt`, so an agent can apply a design as easily as you can.
+Point drapeui at a gallery design, a file or a link:
 
-## Roadmap
+```sh
+npx drapeui apply harbor                                  # from the gallery
+npx drapeui apply ./DESIGN.md                             # your own file
+npx drapeui apply https://example.com/brand/DESIGN.md     # any public file
+```
 
-- [x] Brand and repository setup
-- [ ] `DESIGN.md` parser and validator
-- [ ] Theme and motion output
-- [ ] `drapeui apply` CLI
-- [ ] Gallery with the first 10 designs
-- [ ] Agent Skill and registry
-- [ ] Docs site
+drapeui finds your stylesheet through `components.json`, writes the theme into one clearly marked block, and installs the fonts it needs. Your components stay as they are. They just start wearing the design.
+
+Not sure yet? Look first, and step back any time:
+
+```sh
+npx drapeui apply harbor --dry-run    # show the diff, change nothing
+npx drapeui undo                      # restore the previous stylesheet
+```
+
+## What changes
+
+**Colours, in both modes.** Every shadcn/ui colour variable (`--background`, `--primary`, `--muted-foreground`, `--border`, `--ring`, the chart and sidebar colours…) is set for light and dark mode.
+
+- When the design names a colour for a role, drapeui uses it.
+- When it doesn't, drapeui derives one from the design's own palette.
+- The other mode is built from the design too, using its own dark or light tokens when it has them.
+
+**Contrast you can count on.** Text pairs meet WCAG AA (4.5:1), and focus rings and chart colours reach 3:1. When a pair falls short, drapeui shifts only its lightness, keeping the hue, and tells you what it changed.
+
+**Shape.** The corner radius comes from the design's buttons or `rounded` scale, fitted to shadcn's radius steps.
+
+**Motion.** Hovers, presses and entrances move at the design's pace.
+
+- drapeui uses the design's motion tokens when it has them.
+- Otherwise it picks a **calm**, **lively** or **springy** feel from how the design describes itself.
+- Springs are real damped springs written as CSS `linear()`.
+- Tailwind's default transition timing is retuned, so the transitions you already have pick it up.
+- Three utilities, `drape-hover`, `drape-press` and `drape-enter`, add more motion where you want it.
+- Reduced-motion settings are respected.
+
+**Fonts.** Openly licensed fonts are used as they are. Proprietary ones get a close open stand-in, such as Söhne → Inter, Circular → DM Sans or Canela → Fraunces, chosen from 2,300 fonts on [Fontsource](https://fontsource.org). Fonts are self-hosted through npm by default, or loaded from Google Fonts if you prefer.
+
+## How a design becomes a theme
+
+| In your DESIGN.md                            | In your app                                      |
+| -------------------------------------------- | ------------------------------------------------ |
+| `canvas`, `background`                       | `--background`                                   |
+| `ink`, `foreground`, `text`                  | `--foreground`, `--card-foreground`, …           |
+| `primary`, `on-primary`                      | `--primary`, `--primary-foreground`              |
+| `surface-soft`, `canvas-soft`                | `--secondary`, `--muted`, `--accent`             |
+| `ink-muted`, `muted`                         | `--muted-foreground`                             |
+| `hairline`, `border`                         | `--border`, `--input`                            |
+| `error`, `danger`                            | `--destructive`                                  |
+| `rounded.md`, `button-primary.rounded`       | `--radius`                                       |
+| `motion.*`                                   | transition defaults, `--dui-*`, `drape-*` utilities |
+| `typography.*.fontFamily`                    | `--font-sans`, `--font-heading`, `--font-mono`   |
+
+drapeui reads the [DESIGN.md format](https://github.com/google-labs-code/design.md) from Google Labs and validates files with its reference linter, so any spec-compliant file works.
+
+## Check a design
+
+```sh
+npx drapeui lint ./DESIGN.md
+```
+
+`lint` lists errors, warnings and contrast problems, and exits with 1 when the file can't be applied. It works well in CI for teams that keep their own `DESIGN.md`.
+
+## The gallery
+
+[`designs/`](designs) holds ready-to-use designs, one `DESIGN.md` each. Every one has motion tokens, passes contrast checks and is MIT licensed. Apply any of them by name, or add your own: see [Add a design](CONTRIBUTING.md).
+
+## With your coding agent
+
+- **Agent Skill.** [`skills/drapeui`](skills/drapeui) teaches Claude Code and other agents when and how to apply a design, starting with a dry run.
+- **`llms.txt`.** A short, current map of the project for language models.
+
+Ask your agent to "make this app look like the Harbor design" and it knows what to do.
+
+## Commands
+
+| Command                    | What it does                                                        |
+| -------------------------- | ------------------------------------------------------------------- |
+| `drapeui apply <design>`   | Apply a gallery design, file or URL                                 |
+| `--dry-run`                | Show the change without writing it                                  |
+| `--explain`                | Say where every value came from and what was adjusted               |
+| `--fonts <loader>`         | `fontsource` (default), `google` or `none`                          |
+| `--no-install`             | Print the font install command instead of running it                |
+| `drapeui undo`             | Restore the stylesheet from before the last apply                   |
+| `drapeui lint <design>`    | Check a DESIGN.md                                                   |
+
+drapeui works with shadcn/ui projects on Tailwind CSS v4 and Node.js 22 or newer.
+
+## Use the library
+
+Everything the CLI does is available from [`@drapeui/core`](packages/core):
+
+```ts
+import { loadDesign, mapFonts, mapMotion, mapToShadcn, renderShadcnCss, resolveDesign } from "@drapeui/core";
+
+const { content } = await loadDesign("harbor");
+const design = resolveDesign(content);
+const css = renderShadcnCss(mapToShadcn(design.system));
+```
 
 ## Contributing
 
-We'd love your help, and you don't have to write code to give it. Read the [contributing guide](CONTRIBUTING.md), then pick a [`good first issue`](https://github.com/drapeui/drapeui/labels/good%20first%20issue) or say hi in [Discussions](https://github.com/drapeui/drapeui/discussions).
+We'd love your help, and you don't have to write code to give it. Pick a [`good first issue`](https://github.com/drapeui/drapeui/labels/good%20first%20issue), add a design to the gallery, or say hi in [Discussions](https://github.com/drapeui/drapeui/discussions). The [contributing guide](CONTRIBUTING.md) gets you from clone to pull request.
 
 ## License
 
