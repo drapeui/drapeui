@@ -17,6 +17,8 @@ export interface ResolvedDesign {
   summary: LintReport["summary"];
   /** `false` when the file has errors that would make the applied theme wrong. */
   valid: boolean;
+  /** The prose sections (`## Overview`, `## Motion` …), used to read the design's character. */
+  sections: Array<{ heading: string; content: string }>;
 }
 
 export interface ResolveOptions {
@@ -59,6 +61,7 @@ export function resolveDesign(content: string, options: ResolveOptions = {}): Re
     findings,
     summary,
     valid: summary.errors === 0,
+    sections: report.documentSections,
   };
 }
 
