@@ -130,6 +130,8 @@ npx skills add drapeui/drapeui
 
 Or copy [`skills/drapeui`](skills/drapeui) into your project's `.agents/skills/` (or `.claude/skills/`) folder.
 
+**Motion recipes.** A second skill, [`skills/drapeui-motion`](skills/drapeui-motion), is a cookbook of 23 effects: text reveals, counters, magnetic and shimmering buttons, tilting and spotlight cards, scroll reveals, parallax, aurora and grain backgrounds. Your agent copies the component and tunes it to your design, so it feels calm, lively or springy to match. See them live on the showcase app's `/motion` page. It installs with the plugin, or with `npx skills add drapeui/drapeui`.
+
 **`llms.txt`.** A short, current map of the project for language models.
 
 ## Commands

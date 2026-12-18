@@ -41,6 +41,7 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm turbo run build --filter drapeui
+      - run: pnpm --filter @drapeui/showcase sync-recipes --check
       - run: pnpm --filter @drapeui/showcase exec playwright install --with-deps chromium
       - run: pnpm --filter @drapeui/showcase try-designs
       - uses: actions/upload-artifact@v7
