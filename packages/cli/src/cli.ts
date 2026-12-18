@@ -7,7 +7,7 @@ import { apply, InvalidDesignError } from "./apply.js";
 import { unifiedDiff } from "./diff.js";
 import { CliError } from "./errors.js";
 import { addToGitignore, isIgnored, markGitignoreAsked, readHistory, undo } from "./history.js";
-import { installCommand, summarize } from "./output.js";
+import { summarize } from "./output.js";
 import { findProject } from "./project.js";
 
 const HELP = `${styleText("bold", "drapeui")} ${pkg.version} · Drape any design over your app.
@@ -78,10 +78,7 @@ export async function main(argv: string[]): Promise<number> {
         ? `${result.file} already wears ${result.design.name ?? "this design"}. Nothing would change.`
         : diff,
     );
-    if (result.fontLoader === "fontsource" && result.missingPackages.length > 0) {
-      console.log(`\nPackages to install: ${result.missingPackages.join(" ")}`);
-      console.log(`  ${installCommand(result.project.root, result.missingPackages)}`);
-    }
+    console.log(`\n${summarize(result, { dryRun: true })}`);
     console.log(styleText("dim", "\nDry run: nothing was written. Drop --dry-run to apply it."));
     return 0;
   }

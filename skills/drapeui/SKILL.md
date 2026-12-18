@@ -1,0 +1,103 @@
+---
+name: drapeui
+description: Restyle a shadcn/ui + Tailwind CSS v4 app from a DESIGN.md with the drapeui CLI, covering colours for light and dark mode, radius, motion, fonts, type scale, and component sizes and depth. Use when the user wants to restyle, re-theme or re-skin their app, mentions a DESIGN.md, names a drapeui gallery design (citrus, dusk, ledger, meadow, nightshift, notebook, paper, slate, sorbet, terminal), or describes a look in words ("make it feel like a printed magazine").
+---
+
+# drapeui
+
+drapeui reads a [DESIGN.md](https://github.com/google-labs-code/design.md) and writes a theme into the app's stylesheet. It never touches component files. Everything it writes sits in marked regions of the stylesheet and can be undone.
+
+## Before you start
+
+Check that the project fits:
+
+- `components.json` exists (shadcn/ui). Without it drapeui guesses the stylesheet from common paths.
+- The stylesheet has `@import "tailwindcss"` (Tailwind v4). For Tailwind v3 (`@tailwind base`), stop and tell the user. drapeui doesn't support it.
+- Node.js 22 or newer.
+
+## Workflow
+
+1. **Pick the design.**
+   - **Gallery name.** If the user named one, use it as is, e.g. `citrus`.
+   - **File or URL.** If the user gave a file or a link to a DESIGN.md, use that.
+   - **A look in words.** Write a DESIGN.md first; see [references/design-md.md](references/design-md.md). Save it as `DESIGN.md` at the project root. If the user didn't ask for something of their own, mention the closest gallery design as an alternative in one line.
+2. **Dry run first, always:**
+   ```sh
+   npx drapeui apply <design> --dry-run
+   ```
+   This prints the stylesheet diff and the report, and writes nothing.
+3. **Read the report** and tell the user what will change in plain words; see [Reading the report](#reading-the-report). Mention any contrast adjustments. They mean the design's own colours were changed slightly to stay readable.
+4. **Apply:**
+   ```sh
+   npx drapeui apply <design>
+   ```
+   If the report says "Install the fonts before you build", run the install command it prints.
+5. **Check the result.**
+   - Run the project's build. It must pass.
+   - If you can open a browser, look at the app in light and dark mode. Dark mode needs the `.dark` class on a parent element. If you can't, say that the build passed and ask the user to have a look.
+   - drapeui keeps backups in `.drapeui/`. In a git repository, add `/.drapeui/` to `.gitignore` if it isn't there yet.
+6. **If the user doesn't like it:**
+   ```sh
+   npx drapeui undo
+   ```
+   - `undo` restores the stylesheet byte for byte.
+   - `npx drapeui undo --list` shows the history.
+   - Applying another design on top is fine too: drapeui replaces its own regions.
+
+### Options
+
+| Option | Use it when |
+| --- | --- |
+| `--fonts google` | The user doesn't want npm font packages. It loads fonts from Google Fonts. |
+| `--fonts none` | The project already loads its fonts. |
+| `--cwd <dir>` | The app is in a subfolder, e.g. a monorepo's `apps/web`. |
+
+## Reading the report
+
+```
+Would drape Terminal over app/globals.css
+  Colours  light and dark · radius 0.25rem · 4 adjusted for contrast
+           light: chart-2, chart-3, chart-4, chart-5
+  Motion   lively (the design doesn't describe its pace, so drapeui uses its default)
+  Fonts    JetBrains Mono · code JetBrains Mono · self-hosted
+  Type     body 14px · headings 700, -0.02em
+  Parts    buttons 30px, flat · inputs 30px · cards flat, 1px border, padding 16px
+```
+
+- **Colours.**
+  - drapeui sets every shadcn colour variable for both modes.
+  - The "adjusted" line lists the variables whose lightness drapeui shifted to reach WCAG AA (4.5:1 for text; 3:1 for rings and charts).
+  - A few chart adjustments are normal. Many text adjustments mean the design's palette fights itself. Say so, and suggest fixing the DESIGN.md.
+- **Motion.** One of three presets: calm, lively or springy. drapeui picks it from the design's motion tokens or its own description, and the reason is in brackets.
+- **Fonts.**
+  - "self-hosted" means Fontsource npm packages; "Google Fonts" means an `@import`.
+  - A proprietary font, e.g. Söhne, is replaced by a close open font, which is named in the report.
+- **Type.** The body size and the heading weight and tracking, mapped onto Tailwind's `text-*` steps.
+- **Parts.**
+  - Button, input, card and badge sizes, corners, shadows and borders from the design's `components`.
+  - Every button size scales from the design's button height.
+
+## Don't
+
+- **Don't hand-edit the stylesheet between `/* drapeui:start */` and `/* drapeui:end */`, or between the `drapeui:imports` markers.** The next apply replaces them. Change the DESIGN.md and apply again instead.
+- **Don't override drapeui's colours with hard-coded Tailwind colours in components** to "fix" the look. Fix the design.
+- **Don't skip `--dry-run` on a project you haven't applied to before.**
+- **Don't ignore contrast adjustments.** If the user insists on an exact brand colour, explain that drapeui keeps the hue and only changes lightness where text would be hard to read.
+- **Don't delete the `.drapeui/` folder.** It holds the backups `undo` needs.
+
+## The gallery
+
+| Name | Look |
+| --- | --- |
+| `citrus` | Bold black and electric lime, thick outlines, hard offset shadows, pill buttons |
+| `dusk` | Dark deep violet with warm amber buttons and deep shadows |
+| `ledger` | Bright and polished for finance; navy type, violet-blue actions, soft wide shadows. Inspired by Stripe |
+| `meadow` | Warm oat paper, sage green actions, gentle shadows |
+| `nightshift` | Focused dark UI for product teams, graphite and soft indigo, compact. Inspired by Linear |
+| `notebook` | Quiet and document-first, warm greys, flat. Inspired by Notion |
+| `paper` | Editorial serif on cream, oxblood accent, square corners, flat |
+| `slate` | Neutral business UI, cool greys and a confident blue |
+| `sorbet` | Playful pastels, raspberry buttons, big friendly curves |
+| `terminal` | Crisp dark monospace, phosphor green, dense |
+
+Each one is at `https://github.com/drapeui/drapeui/tree/main/designs/<name>`. They make good starting points for a custom DESIGN.md.

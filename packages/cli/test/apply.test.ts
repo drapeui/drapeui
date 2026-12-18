@@ -1,8 +1,10 @@
 import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
+import { stripVTControlCharacters } from "node:util";
 import { describe, expect, it } from "vitest";
 import { apply, findProject, InvalidDesignError, REGION_START } from "../src/index.js";
+import { summarize } from "../src/output.js";
 
 const harbor = resolve(import.meta.dirname, "../../core/test/fixtures/harbor.md");
 const broken = resolve(import.meta.dirname, "../../core/test/fixtures/broken-ref.md");
@@ -109,6 +111,15 @@ describe("apply", () => {
     const css = readFileSync(join(dir, "app/globals.css"), "utf8");
     expect(css).toContain('[data-slot="button"].h-8 {\n  height: 48px;');
     expect(css).toContain('[data-slot="button"].h-7 {\n  height: 42px;');
+  });
+
+  it("reports a dry run without claiming it wrote anything", async () => {
+    const dir = project();
+    const result = await apply(harbor, { cwd: dir, write: false, fonts: "google" });
+    const report = stripVTControlCharacters(summarize(result, { dryRun: true }));
+    expect(report).toMatch(/^Would drape Harbor over app\/globals\.css/);
+    expect(report).toContain("Colours  light and dark");
+    expect(report).not.toContain("✓");
   });
 
   it("refuses a design with errors", async () => {

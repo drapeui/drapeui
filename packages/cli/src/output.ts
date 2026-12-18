@@ -24,17 +24,24 @@ function fontLine(choice: FontChoice): string {
   return `${choice.font.family} ${dim(`(for ${choice.requested})`)}`;
 }
 
-export function summarize(r: ApplyResult): string {
+export function summarize(r: ApplyResult, options: { dryRun?: boolean } = {}): string {
   const name = r.design.name ?? "the design";
   const lines: string[] = [];
+  const changes = r.after !== r.before;
   lines.push(
-    r.written
-      ? `${green("✓")} Draped ${bold(name)} over ${bold(r.file)}`
-      : `${green("✓")} ${bold(r.file)} already wears ${bold(name)}. Nothing to change.`,
+    options.dryRun
+      ? changes
+        ? `Would drape ${bold(name)} over ${bold(r.file)}`
+        : `${bold(r.file)} already wears ${bold(name)}. Nothing would change.`
+      : r.written
+        ? `${green("✓")} Draped ${bold(name)} over ${bold(r.file)}`
+        : `${green("✓")} ${bold(r.file)} already wears ${bold(name)}. Nothing to change.`,
   );
 
   const contrast = r.adjusted === 0 ? "all pairs readable" : `${r.adjusted} adjusted for contrast`;
   lines.push(`  ${dim("Colours")}  light and dark · radius ${r.theme.radius.css} · ${contrast}`);
+  const adjusted = adjustedLine(r);
+  if (adjusted) lines.push(`  ${dim("         ")}${adjusted}`);
   lines.push(`  ${dim("Motion ")}  ${r.motion.preset.name} ${dim(`(${r.motion.preset.reason})`)}`);
 
   const fonts = [fontLine(r.fonts.sans)];
@@ -98,4 +105,17 @@ function componentLine(r: ApplyResult): string | undefined {
     if (traits.length) parts.push(`${label[kind]} ${traits.join(", ")}`);
   }
   return parts.length ? parts.join(" · ") : undefined;
+}
+
+/** "light: chart-2, chart-3 · dark: muted-foreground" */
+function adjustedLine(r: ApplyResult): string | undefined {
+  const modes = (["light", "dark"] as const)
+    .map((mode) => {
+      const names = Object.entries(r.theme[mode])
+        .filter(([, v]) => typeof v === "object" && v !== null && "adjusted" in v && v.adjusted)
+        .map(([k]) => k);
+      return names.length ? `${mode}: ${names.join(", ")}` : undefined;
+    })
+    .filter(Boolean);
+  return modes.length ? dim(modes.join(" · ")) : undefined;
 }
