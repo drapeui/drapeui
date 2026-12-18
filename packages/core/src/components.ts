@@ -124,9 +124,13 @@ function read(props: Map<string, unknown>, kind: ComponentKind, from: string): C
   if (shadow) style.shadow = shadow;
   const border = px(get("borderWidth"));
   if (border !== undefined && border >= 0 && border <= 8) style.borderWidth = border;
-  const borderColor = get("borderColor") as { hex?: unknown } | undefined;
-  if (
+  // A colour token, or a theme variable such as `var(--foreground)` that follows light and dark mode.
+  const borderColor = get("borderColor") as { hex?: unknown } | string | undefined;
+  if (typeof borderColor === "string" && /^var\(--[\w-]+\)$/.test(borderColor.trim())) {
+    style.borderColor = borderColor.trim();
+  } else if (
     borderColor &&
+    typeof borderColor === "object" &&
     typeof borderColor.hex === "string" &&
     /^#[0-9a-f]{3,8}$/i.test(borderColor.hex)
   ) {

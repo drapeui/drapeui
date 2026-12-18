@@ -29,6 +29,7 @@ typography:
     fontSize: 32px
     fontWeight: 700
     lineHeight: 1.15
+    letterSpacing: -0.02em
   code:
     fontFamily: JetBrains Mono
     fontSize: 13px
@@ -54,15 +55,29 @@ components:
   button-primary:
     backgroundColor: "{colors.primary}"
     textColor: "{colors.on-primary}"
-    rounded: "{rounded.md}"
+    rounded: "{rounded.sm}"
+    height: 30px
+    padding: 0 12px
+    shadow: none
+  button-secondary:
+    backgroundColor: "{colors.surface-soft}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.sm}"
   card:
     backgroundColor: "{colors.surface}"
     textColor: "{colors.ink}"
     rounded: "{rounded.md}"
-  button-secondary:
-    backgroundColor: "{colors.surface-soft}"
-    textColor: "{colors.ink}"
-    rounded: "{rounded.md}"
+    padding: 16px
+    shadow: none
+    borderWidth: 1px
+    borderColor: var(--border)
+  input:
+    rounded: "{rounded.sm}"
+    height: 30px
+    padding: 0 10px
+  badge:
+    rounded: "{rounded.sm}"
+    padding: 0 6px
   caption:
     textColor: "{colors.ink-muted}"
 ---
@@ -85,6 +100,10 @@ JetBrains Mono everywhere, at 14px for body text. Headings are bold, not bigger 
 ## Layout
 
 Dense but aligned. Columns line up on the character grid.
+
+## Elevation & Depth
+
+Flat. Panels are outlined in 1px hairlines; nothing casts a shadow.
 
 ## Shapes
 

@@ -128,6 +128,13 @@ describe("renderComponentCss", () => {
     expect(css).toContain("--tw-ring-color: #123456;");
   });
 
+  it("accepts theme variables as border colours", () => {
+    const p = plan(`  card:\n    borderWidth: 2px\n    borderColor: var(--foreground)`);
+    expect(p.card?.borderColor).toBe("var(--foreground)");
+    const bad = plan(`  card:\n    borderWidth: 2px\n    borderColor: "red; color: blue"`);
+    expect(bad.card?.borderColor).toBeUndefined();
+  });
+
   it("writes nothing for an empty plan", () => {
     expect(renderComponentCss({})).toBe("");
   });

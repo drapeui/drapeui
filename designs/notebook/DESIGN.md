@@ -57,14 +57,28 @@ components:
     backgroundColor: "{colors.primary}"
     textColor: "{colors.on-primary}"
     rounded: "{rounded.md}"
-  card:
-    backgroundColor: "{colors.surface}"
-    textColor: "{colors.ink}"
-    rounded: "{rounded.lg}"
+    height: 32px
+    padding: 0 12px
+    shadow: none
   button-secondary:
     backgroundColor: "{colors.surface-soft}"
     textColor: "{colors.ink}"
     rounded: "{rounded.md}"
+  card:
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.lg}"
+    padding: 20px
+    shadow: none
+    borderWidth: 1px
+    borderColor: var(--border)
+  input:
+    rounded: "{rounded.md}"
+    height: 32px
+    padding: 0 10px
+  badge:
+    rounded: "{rounded.sm}"
+    padding: 0 6px
   caption:
     textColor: "{colors.ink-muted}"
 ---
@@ -87,6 +101,10 @@ Inter at 16px with a relaxed line height; big bold page titles. JetBrains Mono f
 ## Layout
 
 A centred reading column with a calm sidebar. Blocks stack with small, even gaps.
+
+## Elevation & Depth
+
+Flat. A hairline here and there; nothing floats.
 
 ## Shapes
 

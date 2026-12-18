@@ -24,6 +24,7 @@ typography:
     fontSize: 36px
     fontWeight: 600
     lineHeight: 1.15
+    letterSpacing: -0.02em
   body-md:
     fontFamily: Inter
     fontSize: 15px
@@ -62,14 +63,29 @@ components:
     backgroundColor: "{colors.primary}"
     textColor: "{colors.on-primary}"
     rounded: "{rounded.md}"
-  card:
-    backgroundColor: "{colors.surface}"
-    textColor: "{colors.ink}"
-    rounded: "{rounded.lg}"
+    height: 34px
+    padding: 0 14px
+    shadow: 0 1px 2px rgba(18, 26, 38, 0.08)
   button-secondary:
     backgroundColor: "{colors.surface-soft}"
     textColor: "{colors.ink}"
     rounded: "{rounded.md}"
+  card:
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.lg}"
+    padding: 20px
+    shadow: 0 1px 2px rgba(18, 26, 38, 0.05)
+    borderWidth: 1px
+    borderColor: var(--border)
+  input:
+    rounded: "{rounded.md}"
+    height: 34px
+    padding: 0 10px
+    shadow: 0 1px 2px rgba(18, 26, 38, 0.04)
+  badge:
+    rounded: "{rounded.sm}"
+    padding: 1px 8px
   caption:
     textColor: "{colors.ink-muted}"
 ---
@@ -92,6 +108,10 @@ Inter throughout, at 15px for body text. JetBrains Mono for IDs and code.
 ## Layout
 
 Information-dense but orderly: 8px grid, consistent 16px gutters.
+
+## Elevation & Depth
+
+Barely there. A hairline border and a 1px shadow lift cards just off the canvas.
 
 ## Shapes
 

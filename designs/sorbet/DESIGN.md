@@ -56,15 +56,29 @@ components:
   button-primary:
     backgroundColor: "{colors.primary}"
     textColor: "{colors.on-primary}"
-    rounded: "{rounded.md}"
+    rounded: 999px
+    height: 44px
+    padding: 0 22px
+    typography: "{typography.label}"
+    shadow: 0 6px 16px rgba(214, 51, 108, 0.28)
+  button-secondary:
+    backgroundColor: "{colors.surface-soft}"
+    textColor: "{colors.ink}"
+    rounded: 999px
   card:
     backgroundColor: "{colors.surface}"
     textColor: "{colors.ink}"
     rounded: "{rounded.lg}"
-  button-secondary:
-    backgroundColor: "{colors.surface-soft}"
-    textColor: "{colors.ink}"
+    padding: 24px
+    shadow: 0 2px 4px rgba(43, 27, 46, 0.04), 0 12px 32px rgba(214, 51, 108, 0.1)
+    borderWidth: 0
+  input:
     rounded: "{rounded.md}"
+    height: 44px
+    padding: 0 18px
+  badge:
+    rounded: 999px
+    padding: 2px 10px
   caption:
     textColor: "{colors.ink-muted}"
 ---
@@ -87,6 +101,10 @@ Quicksand for headings, Nunito for body text. Labels are bold and short.
 ## Layout
 
 Comfortable spacing, centred cards, nothing cramped.
+
+## Elevation & Depth
+
+Plush. Cards float on a soft raspberry-tinted glow and primary buttons glow a little too.
 
 ## Shapes
 
