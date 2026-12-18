@@ -21,6 +21,16 @@ export {
   type SourceOptions,
 } from "./load.js";
 export {
+  MOTION_PRESETS,
+  type MotionKey,
+  type MotionPresetName,
+  type MotionTheme,
+  type MotionValues,
+  mapMotion,
+  renderMotionCss,
+  springEasing,
+} from "./motion.js";
+export {
   type DesignSystemState,
   type Finding,
   type ResolvedDesign,
