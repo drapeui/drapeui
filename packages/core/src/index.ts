@@ -11,6 +11,20 @@ export {
 } from "./color.js";
 export { DrapeError, type DrapeErrorCode } from "./errors.js";
 export {
+  type CatalogFont,
+  type FontCategory,
+  type FontChoice,
+  type FontLoader,
+  type FontOutput,
+  type FontPlan,
+  type FontRole,
+  fontCatalog,
+  mapFonts,
+  matchFont,
+  parseStack,
+  renderFontCss,
+} from "./fonts/fonts.js";
+export {
   type DesignSource,
   GALLERY_BASE_URL,
   type LoadedDesign,
