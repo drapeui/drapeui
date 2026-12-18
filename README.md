@@ -95,10 +95,25 @@ npx drapeui lint ./DESIGN.md
 
 ## With your coding agent
 
-- **Agent Skill.** [`skills/drapeui`](skills/drapeui) teaches Claude Code and other agents when and how to apply a design, starting with a dry run.
-- **`llms.txt`.** A short, current map of the project for language models.
+The drapeui [Agent Skill](skills/drapeui) teaches your agent when to reach for drapeui, to start with a dry run, how to read the report, and how to write a DESIGN.md from a description. Ask it to "make this app look like Citrus" or "give it a calm editorial feel", and it knows what to do.
 
-Ask your agent to "make this app look like the Harbor design" and it knows what to do.
+**Claude Code**
+
+```
+/plugin install drapeui --marketplace drapeui/drapeui
+```
+
+On older versions, add the marketplace first: `/plugin marketplace add drapeui/drapeui`, then `/plugin install drapeui@drapeui`.
+
+**Other agents** (Codex, Cursor, Gemini CLI, GitHub Copilot and anything that reads [Agent Skills](https://agentskills.io))
+
+```sh
+npx skills add drapeui/drapeui
+```
+
+Or copy [`skills/drapeui`](skills/drapeui) into your project's `.agents/skills/` (or `.claude/skills/`) folder.
+
+**`llms.txt`.** A short, current map of the project for language models.
 
 ## Commands
 

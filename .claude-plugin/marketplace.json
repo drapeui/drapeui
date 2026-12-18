@@ -1,0 +1,15 @@
+{
+  "name": "drapeui",
+  "description": "drapeui: apply a DESIGN.md to your shadcn/ui app, from your coding agent.",
+  "owner": {
+    "name": "drapeui",
+    "url": "https://github.com/drapeui"
+  },
+  "plugins": [
+    {
+      "name": "drapeui",
+      "source": "./",
+      "description": "Restyle a shadcn/ui + Tailwind v4 app from a DESIGN.md: colours, motion, fonts, type and component depth."
+    }
+  ]
+}
