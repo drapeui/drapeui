@@ -133,6 +133,9 @@ export const OPPOSITE_NAMES = {
     card: ["card-dark", "surface-dark-elevated", "surface-dark-raised"],
     mutedForeground: ["muted-foreground-dark", "on-dark-muted", "on-dark-mute", "on-dark-soft"],
     border: ["border-dark", "hairline-dark"],
+    primary: ["primary-dark"],
+    primaryForeground: ["primary-foreground-dark", "on-primary-dark"],
+    destructive: ["destructive-dark", "error-dark", "danger-dark"],
   },
   light: {
     background: [
@@ -147,6 +150,9 @@ export const OPPOSITE_NAMES = {
     card: ["card-light", "surface-light-elevated"],
     mutedForeground: ["muted-foreground-light", "on-light-muted"],
     border: ["border-light", "hairline-light"],
+    primary: ["primary-light"],
+    primaryForeground: ["primary-foreground-light", "on-primary-light"],
+    destructive: ["destructive-light", "error-light", "danger-light"],
   },
 } as const;
 
