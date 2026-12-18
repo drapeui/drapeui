@@ -41,6 +41,25 @@ It follows [the DESIGN.md format](https://github.com/google-labs-code/design.md)
 
 `typography`, `rounded`, `spacing` and `components` are recommended. After the front matter, write the prose sections in this order: Overview, Colors, Typography, Layout, Shapes, Motion, Components, and Do's and Don'ts. Keep them short and concrete.
 
+### Components
+
+Component tokens change the parts of the app, not only its colours. drapeui applies these to the matching shadcn/ui components:
+
+| Token                                   | What it changes                                                      |
+| --------------------------------------- | -------------------------------------------------------------------- |
+| `button-primary` (or `button`)          | `height` (every button size scales with it), `padding`, `rounded`, `typography` weight and letter spacing |
+| `input` (or `text-field`)               | `height`, `padding`, `rounded`                                       |
+| `card`                                  | `padding`, `rounded`                                                 |
+| `badge` (or `chip`, `tag`)              | `padding`, `rounded`, `height`                                       |
+
+drapeui also reads three properties the DESIGN.md format doesn't define yet. The official linter warns about them, which is fine:
+
+- `shadow`: a CSS box-shadow, e.g. `0 1px 2px rgba(0, 0, 0, 0.06), 0 8px 24px rgba(0, 0, 0, 0.08)`, or `none`.
+- `borderWidth`: e.g. `2px`, or `0` for no outline.
+- `borderColor`: a colour reference, e.g. `"{colors.ink}"`.
+
+On buttons, depth goes on solid and outlined buttons only; ghost and link buttons stay flat.
+
 ### What CI checks
 
 - The file is valid: `npx -p @google/design.md designmd lint designs/<name>/DESIGN.md` shows no errors.

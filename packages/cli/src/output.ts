@@ -48,6 +48,8 @@ export function summarize(r: ApplyResult): string {
 
   const type = typeLine(r);
   if (type) lines.push(`  ${dim("Type   ")}  ${type}`);
+  const parts = componentLine(r);
+  if (parts) lines.push(`  ${dim("Parts  ")}  ${parts}`);
 
   if (r.fontLoader === "google" && r.missingPackages.length > 0) {
     lines.push(
@@ -74,6 +76,26 @@ function typeLine(r: ApplyResult): string | undefined {
   if (heading) {
     const traits = [heading.weight, heading.letterSpacing].filter(Boolean).join(", ");
     if (traits) parts.push(`headings ${traits}`);
+  }
+  return parts.length ? parts.join(" · ") : undefined;
+}
+
+/** "buttons 44px, pill · cards shadow, no border · inputs 44px" */
+function componentLine(r: ApplyResult): string | undefined {
+  const label = { button: "buttons", input: "inputs", card: "cards", badge: "badges" } as const;
+  const parts: string[] = [];
+  for (const [kind, s] of Object.entries(r.components) as Array<
+    [keyof typeof label, NonNullable<ApplyResult["components"]["button"]>]
+  >) {
+    const traits = [
+      s.height && `${s.height}px`,
+      s.radius === "9999px" && "pill",
+      s.shadow && (s.shadow === "none" ? "flat" : "shadow"),
+      s.borderWidth === 0 && "no border",
+      s.borderWidth && `${s.borderWidth}px border`,
+      s.padding && kind === "card" && `padding ${s.padding.split(" ")[0]}`,
+    ].filter(Boolean);
+    if (traits.length) parts.push(`${label[kind]} ${traits.join(", ")}`);
   }
   return parts.length ? parts.join(" · ") : undefined;
 }

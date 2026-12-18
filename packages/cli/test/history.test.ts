@@ -5,11 +5,12 @@ import { describe, expect, it } from "vitest";
 import { addToGitignore, apply, isIgnored, readHistory, undo } from "../src/index.js";
 
 const harbor = resolve(import.meta.dirname, "../../core/test/fixtures/harbor.md");
-const FIXTURE = ["app/globals.css", "components.json", "package.json"];
+const FIXTURE = ["app/globals.css", "components.json", "package.json", "components/ui/button.tsx"];
 
 function project() {
   const dir = mkdtempSync(join(tmpdir(), "drapeui-history-"));
   mkdirSync(join(dir, "app"));
+  mkdirSync(join(dir, "components/ui"), { recursive: true });
   for (const file of FIXTURE) {
     writeFileSync(
       join(dir, file),

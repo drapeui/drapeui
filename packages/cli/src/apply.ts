@@ -1,17 +1,21 @@
 import { readFile, writeFile } from "node:fs/promises";
 import { relative } from "node:path";
 import {
+  type ComponentPlan,
   type DesignSource,
   type Finding,
   type FontLoader,
   type FontPlan,
   loadDesign,
   type MotionTheme,
+  mapComponents,
   mapFonts,
   mapMotion,
   mapToShadcn,
   mapTypeScale,
   type ResolvedDesign,
+  readButtonSizes,
+  renderComponentCss,
   renderFontCss,
   renderMotionCss,
   renderShadcnCss,
@@ -50,6 +54,7 @@ export interface ApplyResult {
   motion: MotionTheme;
   fonts: FontPlan;
   typeScale: TypeScale;
+  components: ComponentPlan;
   fontLoader: FontLoader;
   /** Fontsource packages the design's fonts need. */
   fontPackages: string[];
@@ -93,6 +98,10 @@ export async function apply(input: string, options: ApplyOptions = {}): Promise<
   const motion = mapMotion(design);
   const fonts = mapFonts(design);
   const typeScale = mapTypeScale(design);
+  const components = mapComponents(design);
+  const buttonSizes = project.buttonFile
+    ? readButtonSizes(await readFile(project.buttonFile, "utf8"))
+    : undefined;
 
   const fontPackages = renderFontCss(fonts, "fontsource").packages;
   const missingPackages = fontPackages.filter((p) => !project.dependencies.has(p));
@@ -109,6 +118,7 @@ export async function apply(input: string, options: ApplyOptions = {}): Promise<
       renderMotionCss(motion),
       fontCss.css,
       renderTypeScaleCss(typeScale),
+      renderComponentCss(components, { buttonSizes }),
     ]
       .filter(Boolean)
       .join("\n"),
@@ -140,6 +150,7 @@ export async function apply(input: string, options: ApplyOptions = {}): Promise<
     motion,
     fonts,
     typeScale,
+    components,
     fontLoader,
     fontPackages,
     missingPackages,
