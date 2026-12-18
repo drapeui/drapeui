@@ -6,7 +6,8 @@ Thanks for helping! This guide gets you from clone to pull request.
 
 - **Share an idea or a question** in [Discussions](https://github.com/drapeui/drapeui/discussions).
 - **Fix a bug or build a feature.** Look for [`good first issue`](https://github.com/drapeui/drapeui/labels/good%20first%20issue) and [`help wanted`](https://github.com/drapeui/drapeui/labels/help%20wanted).
-- **Add a design to the gallery.** Opens with the first release; see [`designs/`](designs).
+- **Add a design to the gallery.** See [`designs/`](designs).
+- **See what's planned.** Everything before the first release is in [the v0.1 roadmap](https://github.com/drapeui/drapeui/issues/36).
 
 Planning something bigger? Open an issue first so we can agree on the approach before you write a lot of code.
 
