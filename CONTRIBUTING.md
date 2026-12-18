@@ -36,7 +36,7 @@ pnpm install
 
 ```
 packages/   libraries and the CLI
-apps/       the docs site
+apps/       the showcase app designs are tried on
 designs/    community design gallery
 assets/     brand files
 ```
@@ -54,7 +54,7 @@ Designs live in [`designs/`](designs), one folder each, and anyone can add one.
 
 1. Propose it with the [design submission form](https://github.com/drapeui/drapeui/issues/new?template=design_submission.yml) if you'd like feedback first.
 2. Add `designs/<name>/DESIGN.md`, following [the gallery rules](designs/README.md#add-a-design).
-3. Try it with `npx drapeui apply ./designs/<name>/DESIGN.md --dry-run`.
+3. Try it on the showcase app: `pnpm --filter @drapeui/showcase try-designs <name>` builds it with your design and saves light and dark screenshots in `apps/showcase/screenshots/`.
 4. Open a pull request. No changeset is needed for designs.
 
 ## Code of conduct
