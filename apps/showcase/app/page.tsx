@@ -114,7 +114,7 @@ export default function Page() {
       <main className="mx-auto flex max-w-6xl flex-col gap-8 px-6 py-8">
         <section {...enter(0, "flex flex-wrap items-end justify-between gap-4")}>
           <div>
-            <h1 className="text-3xl font-semibold tracking-tight">Good morning, Ada</h1>
+            <h1 className="text-4xl">Good morning, Ada</h1>
             <p className="mt-1 text-muted-foreground">Here's how Acme is doing this month.</p>
           </div>
           <div className="flex gap-2">
@@ -295,7 +295,7 @@ export default function Page() {
                 <CardDescription>{p.note}</CardDescription>
               </CardHeader>
               <CardContent className="flex flex-col gap-3">
-                <p className="text-3xl font-semibold">
+                <p className="text-3xl">
                   {p.price}
                   {p.price.startsWith("$") ? (
                     <span className="text-sm font-normal text-muted-foreground"> /month</span>
