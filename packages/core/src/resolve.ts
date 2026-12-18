@@ -5,6 +5,7 @@ import {
   lint,
 } from "@google/design.md/linter";
 import { DrapeError } from "./errors.js";
+import { type Repair, repairDesign } from "./repair.js";
 
 export type { DesignSystemState, Finding };
 
@@ -19,6 +20,8 @@ export interface ResolvedDesign {
   valid: boolean;
   /** The prose sections (`## Overview`, `## Motion` …), used to read the design's character. */
   sections: Array<{ heading: string; content: string }>;
+  /** Small mistakes drapeui fixed before reading the file, such as `letterSpacing: 0`. */
+  repairs: Repair[];
 }
 
 export interface ResolveOptions {
@@ -27,7 +30,8 @@ export interface ResolveOptions {
 }
 
 /** Parse and validate a DESIGN.md with `@google/design.md`, keeping its findings. */
-export function resolveDesign(content: string, options: ResolveOptions = {}): ResolvedDesign {
+export function resolveDesign(source: string, options: ResolveOptions = {}): ResolvedDesign {
+  const { content, repairs } = repairDesign(source);
   let report: LintReport;
   try {
     report = lint(content, options.filePath ? { filePath: options.filePath } : {});
@@ -62,6 +66,7 @@ export function resolveDesign(content: string, options: ResolveOptions = {}): Re
     summary,
     valid: summary.errors === 0,
     sections: report.documentSections,
+    repairs,
   };
 }
 

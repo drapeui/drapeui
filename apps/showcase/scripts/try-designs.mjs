@@ -1,5 +1,6 @@
 // Applies every gallery design to this app, builds it, and screenshots light and dark mode.
 // Usage: node scripts/try-designs.mjs [design ...]   (default: every folder in designs/)
+// A design is a gallery folder name, or anything drapeui apply takes, such as awesome/linear.app.
 // Screenshots land in screenshots/. Needs the CLI built: pnpm --filter drapeui build
 import { execFileSync, spawn } from "node:child_process";
 import { mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
@@ -43,7 +44,8 @@ try {
     console.log(`\n── ${name}`);
     writeFileSync(stylesheet, stock);
     try {
-      run("node", [cli, "apply", join(repo, "designs", name, "DESIGN.md"), "--fonts", "google"]);
+      const source = /[/:]/.test(name) ? name : join(repo, "designs", name, "DESIGN.md");
+      run("node", [cli, "apply", source, "--fonts", "google"]);
       run("node", [next, "build"]);
     } catch {
       failed.push(name);
@@ -64,7 +66,8 @@ try {
         await page.evaluate(() => {
           for (const a of document.getAnimations()) a.finish();
         });
-        await page.screenshot({ path: join(out, `${name}-${mode}.png`), fullPage: true });
+        const file = `${name.replace(/[^\w.-]+/g, "-")}-${mode}.png`;
+        await page.screenshot({ path: join(out, file), fullPage: true });
         await page.close();
       }
     } finally {

@@ -36,7 +36,7 @@ describe("resolveDesign", () => {
 describe("resolveDesign on unreadable token blocks", () => {
   it("treats broken YAML as an error instead of an empty design", () => {
     const design = resolveDesign(
-      '---\nname: Bad\ndescription: Calm: quiet: and broken\ncolors:\n  primary: "#112233"\n---\n\n## Overview\n\nx\n',
+      '---\nname: Bad\ncolors:\n  primary: "#112233\n  canvas: [unclosed\n---\n\n## Overview\n\nx\n',
     );
     expect(design.valid).toBe(false);
     expect(design.findings[0]).toMatchObject({ severity: "error", rule: "drapeui/no-colors" });
