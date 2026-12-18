@@ -1,5 +1,15 @@
 export { type ApplyOptions, type ApplyResult, apply, InvalidDesignError } from "./apply.js";
+export { unifiedDiff } from "./diff.js";
 export { CliError } from "./errors.js";
+export {
+  addToGitignore,
+  backup,
+  DRAPE_DIR,
+  type HistoryEntry,
+  isIgnored,
+  readHistory,
+  undo,
+} from "./history.js";
 export { findProject, type Project } from "./project.js";
 export {
   type DrapeCss,

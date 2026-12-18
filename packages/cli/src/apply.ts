@@ -19,6 +19,7 @@ import {
   type ShadcnTheme,
 } from "@drapeui/core";
 import { CliError } from "./errors.js";
+import { backup, type HistoryEntry } from "./history.js";
 import { findProject, type Project } from "./project.js";
 import { writeDrapeCss } from "./stylesheet.js";
 
@@ -40,6 +41,8 @@ export interface ApplyResult {
   before: string;
   after: string;
   written: boolean;
+  /** The backup taken before writing; undefined when nothing was written. */
+  backup: HistoryEntry | undefined;
   theme: ShadcnTheme;
   motion: MotionTheme;
   fonts: FontPlan;
@@ -101,7 +104,11 @@ export async function apply(input: string, options: ApplyOptions = {}): Promise<
   });
 
   const written = options.write !== false && result.content !== before;
-  if (written) await writeFile(project.stylesheet, result.content, "utf8");
+  let saved: HistoryEntry | undefined;
+  if (written) {
+    saved = await backup(project.root, project.stylesheet, design.name ?? input);
+    await writeFile(project.stylesheet, result.content, "utf8");
+  }
 
   const adjusted = (["light", "dark"] as const).reduce(
     (n, mode) => n + SHADCN_COLOR_VARS.filter((v) => theme[mode][v].adjusted).length,
@@ -116,6 +123,7 @@ export async function apply(input: string, options: ApplyOptions = {}): Promise<
     before,
     after: result.content,
     written,
+    backup: saved,
     theme,
     motion,
     fonts,
