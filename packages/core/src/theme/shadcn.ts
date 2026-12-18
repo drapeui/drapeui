@@ -339,10 +339,18 @@ function buildOpposite(tokens: Map<string, Token>, base: ModeTheme, mode: Mode):
   t.fix("card-foreground", ["card"], TEXT);
   t.fix("popover-foreground", ["popover"], TEXT);
 
-  t.set("primary", base.primary.color, from("primary"));
+  // A design can name its own primary for this mode (`primary-dark`); otherwise the base one is
+  // kept and only nudged if it disappears into the background.
+  const ownPrimary = pick(tokens, names.primary);
+  t.from("primary", ownPrimary, () => [base.primary.color, from("primary")]);
   const primary = t.fix("primary", ["background"], GRAPHIC);
-  t.set("primary-foreground", bestText(primary, [white, black, bg]), from("primary-foreground"));
+  t.from("primary-foreground", ownPrimary && pick(tokens, names.primaryForeground), () => [
+    bestText(primary, [white, black, bg]),
+    from("primary-foreground"),
+  ]);
   t.fix("primary-foreground", ["primary"], TEXT);
+  /** Base colours that were the primary follow this mode's primary. */
+  const wasPrimary = (name: ShadcnColorVar) => ownPrimary && base[name].css === base.primary.css;
 
   t.from("secondary", undefined, () => tone("secondary", target.secondary as number));
   t.copy("secondary-foreground", "foreground");
@@ -358,7 +366,10 @@ function buildOpposite(tokens: Map<string, Token>, base: ModeTheme, mode: Mode):
   t.copy("accent-foreground", "foreground");
   t.fix("accent-foreground", ["accent"], TEXT);
 
-  t.set("destructive", base.destructive.color, from("destructive"));
+  t.from("destructive", pick(tokens, names.destructive), () => [
+    base.destructive.color,
+    from("destructive"),
+  ]);
   t.fix("destructive", ["background"], TEXT);
 
   t.from(
@@ -367,11 +378,13 @@ function buildOpposite(tokens: Map<string, Token>, base: ModeTheme, mode: Mode):
     () => tone("border", target.border as number, 0.02),
   );
   t.from("input", undefined, () => tone("input", target.input as number, 0.02));
-  t.set("ring", base.ring.color, from("ring"));
+  if (wasPrimary("ring")) t.copy("ring", "primary");
+  else t.set("ring", base.ring.color, from("ring"));
   t.fix("ring", ["background"], GRAPHIC);
 
   for (const n of [1, 2, 3, 4, 5] as const) {
-    t.set(`chart-${n}`, base[`chart-${n}`].color, from(`chart-${n}`));
+    if (wasPrimary(`chart-${n}`)) t.copy(`chart-${n}`, "primary");
+    else t.set(`chart-${n}`, base[`chart-${n}`].color, from(`chart-${n}`));
     t.fix(`chart-${n}`, ["background"], GRAPHIC);
   }
 

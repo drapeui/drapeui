@@ -46,7 +46,11 @@ It follows [the DESIGN.md format](https://github.com/google-labs-code/design.md)
 - The file is valid: `npx -p @google/design.md designmd lint designs/<name>/DESIGN.md` shows no errors.
 - The folder name follows the rules above.
 - There's at least one motion token.
-- The colours work: in each mode, drapeui needs to adjust no more than 3 colour pairs to make text readable.
+- The colours work: in each mode, drapeui adjusts no more than 3 colours to make text readable. Chart colours don't count.
+
+### Light and dark
+
+drapeui builds both modes from one palette. To choose the other mode's colours yourself, add them with a suffix: a light design can set `canvas-dark`, `on-dark`, `primary-dark`, `on-primary-dark` and `error-dark`; a dark design the same with `-light`. Anything you leave out is derived.
 
 ### Inspired-by designs
 

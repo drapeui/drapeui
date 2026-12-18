@@ -154,3 +154,36 @@ describe("renderShadcnCss", () => {
     }
   });
 });
+
+describe("own colours for the other mode", () => {
+  const yaml = `colors:
+  canvas: "#F7F5EE"
+  ink: "#1F2A22"
+  primary: "#3F6B4E"
+  on-primary: "#FFFFFF"
+  error: "#B23A2E"`;
+
+  it("keeps the base primary when there's none", () => {
+    expect(theme(yaml).dark.primary.source).toEqual({ kind: "derived", from: "light primary" });
+  });
+
+  it("uses primary-dark, on-primary-dark and error-dark in dark mode", () => {
+    const t = theme(`${yaml}
+  primary-dark: "#8CC79E"
+  on-primary-dark: "#10241A"
+  error-dark: "#F08A7E"`);
+    expect(t.dark.primary.source).toEqual({ kind: "token", token: "colors.primary-dark" });
+    expect(t.dark["primary-foreground"].source).toEqual({
+      kind: "token",
+      token: "colors.on-primary-dark",
+    });
+    expect(t.dark.destructive.source).toEqual({ kind: "token", token: "colors.error-dark" });
+    // Things that were the primary follow it.
+    for (const name of ["ring", "chart-1", "sidebar-primary"] as const) {
+      expect(t.dark[name].css).toBe(t.dark.primary.css);
+    }
+    expect(SHADCN_COLOR_VARS.filter((v) => t.dark[v].adjusted)).toEqual([]);
+    // The light theme is untouched.
+    expect(t.light.primary.source).toEqual({ kind: "token", token: "colors.primary" });
+  });
+});
