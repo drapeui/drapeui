@@ -400,6 +400,14 @@ export function renderFontCss(plan: FontPlan, loader: FontLoader = "fontsource")
     `  --font-heading: ${stack(plan.heading)};`,
     `  --font-mono: ${stack(plan.mono)};`,
     "}",
+    "",
+    // next/font and similar loaders set these variables with a class on <html>, which
+    // beats Tailwind's theme layer. One more selector than a class keeps the design's fonts.
+    "html:root {",
+    `  --font-sans: ${stack(plan.sans)};`,
+    `  --font-heading: ${stack(plan.heading)};`,
+    `  --font-mono: ${stack(plan.mono)};`,
+    "}",
   ];
   if (
     plan.heading.font?.family !== plan.sans.font?.family ||

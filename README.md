@@ -13,6 +13,12 @@
   <a href="https://github.com/drapeui/drapeui/labels/good%20first%20issue"><img alt="Good first issues" src="https://img.shields.io/github/issues/drapeui/drapeui/good%20first%20issue?label=good%20first%20issues&color=5CDFD5"></a>
 </p>
 
+<p align="center">
+  <img alt="A stock shadcn/ui landing page on the left, the same page after npx drapeui apply citrus on the right, then wiping through Dusk, Paper, Terminal, Sorbet and Nightshift" src="assets/demo/before-after.gif" width="960">
+  <br>
+  <sub>Same app, same components, one command each. <a href="assets/demo/before-after.mp4">Watch in full quality</a></sub>
+</p>
+
 Found a design you love? drapeui reads its `DESIGN.md` and dresses your shadcn/ui app in it: colours for light and dark mode, corner radius, motion and fonts. One command, and your app looks the part.
 
 ```sh
@@ -123,6 +129,8 @@ npx skills add drapeui/drapeui
 ```
 
 Or copy [`skills/drapeui`](skills/drapeui) into your project's `.agents/skills/` (or `.claude/skills/`) folder.
+
+**Motion recipes.** A second skill, [`skills/drapeui-motion`](skills/drapeui-motion), is a cookbook of 23 effects: text reveals, counters, magnetic and shimmering buttons, tilting and spotlight cards, scroll reveals, parallax, aurora and grain backgrounds. Your agent copies the component and tunes it to your design, so it feels calm, lively or springy to match. See them live on the showcase app's `/motion` page. It installs with the plugin, or with `npx skills add drapeui/drapeui`.
 
 **`llms.txt`.** A short, current map of the project for language models.
 

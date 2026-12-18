@@ -102,6 +102,8 @@ describe("mapFonts", () => {
     );
     expect(out.css).toContain('--font-heading: "Fraunces Variable", ui-serif, Georgia, serif;');
     expect(out.css).toContain("font-family: var(--font-heading);");
+    // Beats next/font, which sets --font-sans with a class on <html>.
+    expect(out.css).toMatch(/html:root \{\n {2}--font-sans: "Inter Variable"/);
   });
 
   it("can use Google Fonts instead", () => {

@@ -1,6 +1,11 @@
 // Applies every gallery design to this app, builds it, and screenshots light and dark mode.
 // Usage: node scripts/try-designs.mjs [design ...]   (default: every folder in designs/)
 // A design is a gallery folder name, or anything drapeui apply takes, such as awesome/linear.app.
+// Options:
+//   --page /landing       the page to shoot (default: /)
+//   --size 1440x900       viewport; with --fold only the first screen is shot
+//   --fold                shoot the first screen instead of the full page
+//   --stock               also shoot the app as it is, without a design ("before")
 // Screenshots land in screenshots/. Needs the CLI built: pnpm --filter drapeui build
 import { execFileSync, spawn } from "node:child_process";
 import { mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
@@ -16,12 +21,29 @@ const out = join(app, "screenshots");
 const port = 3210;
 const next = join(app, "node_modules/next/dist/bin/next");
 
-const designs = process.argv.slice(2).length
-  ? process.argv.slice(2)
+const args = process.argv.slice(2);
+const option = (name) => {
+  const i = args.indexOf(name);
+  return i === -1 ? undefined : args.splice(i, 2)[1];
+};
+const flag = (name) => {
+  const i = args.indexOf(name);
+  if (i !== -1) args.splice(i, 1);
+  return i !== -1;
+};
+const pagePath = option("--page") ?? "/";
+const [width, height] = (option("--size") ?? "1280x900").split("x").map(Number);
+const fold = flag("--fold");
+const withStock = flag("--stock");
+const slug = pagePath === "/" ? "" : `${pagePath.replace(/[^\w]+/g, "-").replace(/^-|-$/g, "")}-`;
+
+const named = args.length
+  ? args
   : readdirSync(join(repo, "designs"), { withFileTypes: true })
       .filter((d) => d.isDirectory())
       .map((d) => d.name)
       .sort();
+const designs = withStock ? ["stock", ...named] : named;
 
 const run = (cmd, args) => execFileSync(cmd, args, { cwd: app, stdio: "inherit" });
 
@@ -44,8 +66,10 @@ try {
     console.log(`\n── ${name}`);
     writeFileSync(stylesheet, stock);
     try {
-      const source = /[/:]/.test(name) ? name : join(repo, "designs", name, "DESIGN.md");
-      run("node", [cli, "apply", source, "--fonts", "google"]);
+      if (name !== "stock") {
+        const source = /[/:]/.test(name) ? name : join(repo, "designs", name, "DESIGN.md");
+        run("node", [cli, "apply", source, "--fonts", "google"]);
+      }
       run("node", [next, "build"]);
     } catch {
       failed.push(name);
@@ -59,15 +83,15 @@ try {
     try {
       await waitFor(`http://localhost:${port}`);
       for (const mode of ["light", "dark"]) {
-        const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
-        await page.goto(`http://localhost:${port}/${mode === "dark" ? "?dark" : ""}`, {
+        const page = await browser.newPage({ viewport: { width, height } });
+        await page.goto(`http://localhost:${port}${pagePath}${mode === "dark" ? "?dark" : ""}`, {
           waitUntil: "networkidle",
         });
         await page.evaluate(() => {
           for (const a of document.getAnimations()) a.finish();
         });
-        const file = `${name.replace(/[^\w.-]+/g, "-")}-${mode}.png`;
-        await page.screenshot({ path: join(out, file), fullPage: true });
+        const file = `${slug}${name.replace(/[^\w.-]+/g, "-")}-${mode}.png`;
+        await page.screenshot({ path: join(out, file), fullPage: !fold });
         await page.close();
       }
     } finally {

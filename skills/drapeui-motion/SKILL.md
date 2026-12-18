@@ -1,0 +1,71 @@
+---
+name: drapeui-motion
+description: Add tasteful motion to a React + Tailwind app from a library of recipes covering text reveals, counters, magnetic and shimmering buttons, tilting and spotlight cards, scroll reveals, parallax and animated backgrounds. Each recipe is tuned through the design's drapeui motion tokens, so it feels calm, lively or springy to match. Use when the user asks for animation, motion, micro-interactions, hover effects, scroll effects, "make it feel alive", "less static", "more polished", or names an effect ("magnetic button", "text reveal", "tilt card").
+---
+
+# drapeui motion
+
+A cookbook, not a package. Each recipe in [`recipes/`](recipes) is one self-contained React component plus the judgement around it: what it's for, when not to use it, how to tune it to the design, and how it behaves with reduced motion. Copy the component into the project, usually `components/motion/<name>.tsx`. Then adapt it.
+
+## How to work
+
+1. **Read the user's intent, not just the effect name.** "Make the landing page feel alive" means two or three recipes in the right places, not ten.
+2. **Find the design's character.**
+   - **drapeui applied:** if the stylesheet has a `/* drapeui:start */` region, read its motion comment, e.g. `Motion by drapeui: springy preset`, and the `--dui-*` variables.
+   - **Otherwise:** look for a DESIGN.md.
+   - **Neither:** ask, or default to lively.
+3. **Pick recipes from the index below,** and open each recipe file before writing code.
+4. **Copy the component and tune it** with the recipe's "Make it yours" table for the design's preset. Keep the token variables (`var(--dui-…, fallback)`), so a later `drapeui apply` retunes everything.
+5. **Place it** where the recipe says it belongs, and nowhere it says it doesn't.
+6. **Check it:** build, then look at it if you can. Try reduced motion: every recipe must still make sense without movement.
+
+## Rules for every recipe
+
+- **Animate `transform`, `opacity` and `filter`.** Never animate layout: width, height, top or margin. Paint-only properties such as `background-position` are fine for small surfaces like a headline sheen.
+- **Read timing from drapeui's tokens,** with a fallback so the component works anywhere:
+  - `var(--dui-duration-fast, 120ms)`, `var(--dui-duration-base, 200ms)` and `var(--dui-duration-slow, 400ms)`;
+  - `var(--dui-ease-out, …)` for most motion;
+  - `var(--dui-ease-spring, …)` for things that settle;
+  - `var(--dui-stagger, 40ms)` between items.
+- **Respect `prefers-reduced-motion`.** Content must be visible and usable without the motion. Effects that follow the pointer turn off.
+- **Pointer effects are mouse-only** (`pointerType === "mouse"`). Touch users get the plain component.
+- **One hero effect per screen.** Motion is seasoning. If two effects compete for attention, remove one.
+- **Don't move what people are trying to read or click,** like form fields, table rows or navigation, beyond a quick hover response.
+- **Keyframes travel with the component** through React 19's `<style href="drapeui-…" precedence="drapeui">`. For React 18, move that CSS into the global stylesheet.
+
+## The three characters
+
+| | Calm | Lively | Springy |
+| --- | --- | --- | --- |
+| Feel | settles, never bounces | quick and crisp | overshoots and wobbles |
+| Distances | small (4–8px) | medium (8–16px) | larger (12–24px) |
+| Blur and scale | subtle or none | moderate | playful |
+| Good recipes | split reveal (words), reveal on scroll, spotlight card, noise | counters, shimmer, tilt, stagger | magnetic, ripple, letters, float |
+
+## Recipes
+
+| Recipe | Category | What it does |
+| --- | --- | --- |
+| [Count up](recipes/text/count-up.md) | text | A number that counts up to its value when it scrolls into view, without shifting the layout. |
+| [Rotating words](recipes/text/rotating-words.md) | text | One word in a sentence cycles through alternatives, each sliding up into place. |
+| [Scramble](recipes/text/scramble.md) | text | Text that resolves from random glyphs into the real words, left to right, on mount or on hover. |
+| [Shine](recipes/text/shine.md) | text | A soft band of light that sweeps across a headline's letters, once or on a slow loop. |
+| [Split reveal](recipes/text/split-reveal.md) | text | A headline that rises into place word by word, or letter by letter, with a soft blur. |
+| [Typewriter](recipes/text/typewriter.md) | text | Text typed out character by character behind a blinking caret, optionally cycling through lines. |
+| [Arrow nudge](recipes/button/arrow-nudge.md) | button | A trailing arrow that slides out to the right on hover while a second arrow slides in from the left. |
+| [Glow border](recipes/button/glow-border.md) | button | A border with a bright arc of the primary colour that travels slowly around it, with a soft glow behind. |
+| [Loading to success](recipes/button/loading-success.md) | button | A submit button that swaps its label for a spinner while it works, then a check mark, then the label again. |
+| [Magnetic](recipes/button/magnetic.md) | button | A button that leans toward the cursor as it comes near and springs back when it leaves. |
+| [Ripple](recipes/button/ripple.md) | button | A ripple that spreads from the exact point where the button was pressed, then fades. |
+| [Shimmer](recipes/button/shimmer.md) | button | A primary button with a diagonal sheen that sweeps across it every few seconds and on hover. |
+| [Flip](recipes/card/flip.md) | card | A fixed-size card that turns over on click, Enter or Space to show its back. |
+| [Lift](recipes/card/lift.md) | card | A card that rises a little, grows a touch and casts a deeper shadow on hover or keyboard focus. |
+| [Spotlight](recipes/card/spotlight.md) | card | A soft light that follows the pointer inside a card, with a brighter edge where the pointer is closest. |
+| [Tilt](recipes/card/tilt.md) | card | A card that tilts in 3D toward the pointer, with a soft glare, and eases back to flat when it leaves. |
+| [Parallax](recipes/scroll/parallax.md) | scroll | A layer that drifts slower or faster than the page as it scrolls past, with pure CSS. |
+| [Reveal on scroll](recipes/scroll/reveal-on-scroll.md) | scroll | Content that fades and rises into place the first time it scrolls into view. |
+| [Scroll progress](recipes/scroll/scroll-progress.md) | scroll | A thin bar at the top that fills as the reader scrolls through the page. |
+| [Stagger list](recipes/scroll/stagger-list.md) | scroll | A list or grid whose items enter one after another when it scrolls into view. |
+| [Aurora](recipes/background/aurora.md) | background | Soft blobs of the theme's colours drifting slowly behind a hero. |
+| [Grain](recipes/background/grain.md) | background | A fine film-grain texture over a surface, optionally flickering like film. |
+| [Grid pattern](recipes/background/grid-pattern.md) | background | A faint line or dot grid behind a section, fading out toward the edges. |
