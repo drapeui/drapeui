@@ -56,7 +56,7 @@ drapeui also reads three properties the DESIGN.md format doesn't define yet. The
 
 - `shadow`: a CSS box-shadow, e.g. `0 1px 2px rgba(0, 0, 0, 0.06), 0 8px 24px rgba(0, 0, 0, 0.08)`, or `none`.
 - `borderWidth`: e.g. `2px`, or `0` for no outline.
-- `borderColor`: a colour reference, e.g. `"{colors.ink}"`.
+- `borderColor`: a colour reference, e.g. `"{colors.ink}"`, or a theme variable such as `var(--border)` or `var(--foreground)`, which follows light and dark mode.
 
 On buttons, depth goes on solid and outlined buttons only; ghost and link buttons stay flat.
 

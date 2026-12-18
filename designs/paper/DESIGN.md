@@ -24,6 +24,7 @@ typography:
     fontSize: 48px
     fontWeight: 500
     lineHeight: 1.05
+    letterSpacing: -0.015em
   headline:
     fontFamily: Fraunces
     fontSize: 28px
@@ -39,6 +40,12 @@ typography:
     fontSize: 14px
     fontWeight: 400
     lineHeight: 1.5
+  label:
+    fontFamily: Source Serif 4
+    fontSize: 14px
+    fontWeight: 600
+    lineHeight: 1.2
+    letterSpacing: 0.02em
 rounded:
   sm: 2px
   md: 4px
@@ -60,15 +67,30 @@ components:
   button-primary:
     backgroundColor: "{colors.primary}"
     textColor: "{colors.on-primary}"
-    rounded: "{rounded.md}"
-  card:
-    backgroundColor: "{colors.surface}"
-    textColor: "{colors.ink}"
-    rounded: "{rounded.md}"
+    rounded: "{rounded.sm}"
+    height: 34px
+    padding: 0 14px
+    typography: "{typography.label}"
+    shadow: none
   button-secondary:
     backgroundColor: "{colors.surface-soft}"
     textColor: "{colors.ink}"
-    rounded: "{rounded.md}"
+    rounded: "{rounded.sm}"
+  card:
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.sm}"
+    padding: 28px
+    shadow: none
+    borderWidth: 1px
+    borderColor: var(--border)
+  input:
+    rounded: "{rounded.sm}"
+    height: 36px
+    padding: 0 12px
+  badge:
+    rounded: "{rounded.sm}"
+    padding: 1px 6px
   caption:
     textColor: "{colors.ink-muted}"
 ---
@@ -91,6 +113,10 @@ Fraunces for headlines, Source Serif 4 for body text at 17px, IBM Plex Mono for 
 ## Layout
 
 Generous margins and a narrow reading column. Thin hairline rules separate sections instead of boxes.
+
+## Elevation & Depth
+
+None. Everything is flat paper; thin hairlines do the separating.
 
 ## Shapes
 

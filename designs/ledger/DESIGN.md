@@ -24,6 +24,7 @@ typography:
     fontSize: 44px
     fontWeight: 600
     lineHeight: 1.08
+    letterSpacing: -0.025em
   body-md:
     fontFamily: Inter
     fontSize: 16px
@@ -62,14 +63,29 @@ components:
     backgroundColor: "{colors.primary}"
     textColor: "{colors.on-primary}"
     rounded: "{rounded.md}"
-  card:
-    backgroundColor: "{colors.surface}"
-    textColor: "{colors.ink}"
-    rounded: "{rounded.lg}"
+    height: 36px
+    padding: 0 16px
+    typography: "{typography.label}"
+    shadow: 0 1px 1px rgba(11, 36, 64, 0.08), 0 2px 6px rgba(90, 79, 240, 0.22)
   button-secondary:
     backgroundColor: "{colors.surface-soft}"
     textColor: "{colors.ink}"
     rounded: "{rounded.md}"
+  card:
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.lg}"
+    padding: 28px
+    shadow: 0 2px 5px rgba(11, 36, 64, 0.06), 0 15px 35px rgba(11, 36, 64, 0.08)
+    borderWidth: 0
+  input:
+    rounded: "{rounded.md}"
+    height: 40px
+    padding: 0 12px
+    shadow: 0 1px 2px rgba(11, 36, 64, 0.06)
+  badge:
+    rounded: 999px
+    padding: 1px 8px
   caption:
     textColor: "{colors.ink-muted}"
 ---
@@ -92,6 +108,10 @@ Inter throughout, with large, tight headlines. Source Code Pro for API keys and 
 ## Layout
 
 Clean grids with plenty of white space. Forms are short and centred.
+
+## Elevation & Depth
+
+Layered and polished. Cards float on wide, soft shadows with no outline; buttons carry a faint coloured shadow.
 
 ## Shapes
 

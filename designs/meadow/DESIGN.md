@@ -24,6 +24,7 @@ typography:
     fontSize: 40px
     fontWeight: 600
     lineHeight: 1.1
+    letterSpacing: -0.01em
   body-md:
     fontFamily: Figtree
     fontSize: 16px
@@ -57,15 +58,28 @@ components:
     backgroundColor: "{colors.primary}"
     textColor: "{colors.on-primary}"
     rounded: "{rounded.md}"
+    height: 40px
+    padding: 0 18px
   button-secondary:
     backgroundColor: "{colors.surface-soft}"
     textColor: "{colors.ink}"
     rounded: "{rounded.md}"
-  caption:
-    textColor: "{colors.ink-muted}"
   card:
     backgroundColor: "{colors.surface}"
+    textColor: "{colors.ink}"
     rounded: "{rounded.lg}"
+    padding: 24px
+    shadow: 0 1px 2px rgba(31, 42, 34, 0.05), 0 8px 24px rgba(31, 42, 34, 0.06)
+    borderWidth: 0
+  input:
+    rounded: "{rounded.md}"
+    height: 40px
+    padding: 0 14px
+  badge:
+    rounded: 999px
+    padding: 2px 10px
+  caption:
+    textColor: "{colors.ink-muted}"
 ---
 
 ## Overview
@@ -86,6 +100,10 @@ Outfit for headings, round and open. Figtree for everything else, at 16px with a
 ## Layout
 
 Roomy. Sections breathe with 28px gaps; forms stay narrow.
+
+## Elevation & Depth
+
+Soft and low. Cards float on a gentle, warm shadow with no outline; buttons sit flat.
 
 ## Shapes
 

@@ -24,6 +24,7 @@ typography:
     fontSize: 40px
     fontWeight: 600
     lineHeight: 1.1
+    letterSpacing: -0.025em
   body-md:
     fontFamily: Inter
     fontSize: 14px
@@ -62,14 +63,29 @@ components:
     backgroundColor: "{colors.primary}"
     textColor: "{colors.on-primary}"
     rounded: "{rounded.md}"
-  card:
-    backgroundColor: "{colors.surface}"
-    textColor: "{colors.ink}"
-    rounded: "{rounded.lg}"
+    height: 32px
+    padding: 0 12px
+    typography: "{typography.label}"
+    shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08)
   button-secondary:
     backgroundColor: "{colors.surface-soft}"
     textColor: "{colors.ink}"
     rounded: "{rounded.md}"
+  card:
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.lg}"
+    padding: 20px
+    shadow: none
+    borderWidth: 1px
+    borderColor: var(--border)
+  input:
+    rounded: "{rounded.md}"
+    height: 32px
+    padding: 0 10px
+  badge:
+    rounded: 999px
+    padding: 0 8px
   caption:
     textColor: "{colors.ink-muted}"
 ---
@@ -92,6 +108,10 @@ Inter at 14px for body text, 13px for labels. JetBrains Mono for issue IDs and c
 ## Layout
 
 Dense lists with clear rows. A narrow sidebar, content first.
+
+## Elevation & Depth
+
+Layers by tone, not shadow: each surface is a shade lighter, with a hairline edge.
 
 ## Shapes
 

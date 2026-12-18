@@ -24,6 +24,7 @@ typography:
     fontSize: 40px
     fontWeight: 600
     lineHeight: 1.1
+    letterSpacing: -0.02em
   body-md:
     fontFamily: Manrope
     fontSize: 16px
@@ -57,14 +58,29 @@ components:
     backgroundColor: "{colors.primary}"
     textColor: "{colors.on-primary}"
     rounded: "{rounded.md}"
-  card:
-    backgroundColor: "{colors.surface}"
-    textColor: "{colors.ink}"
-    rounded: "{rounded.lg}"
+    height: 40px
+    padding: 0 18px
+    typography: "{typography.label}"
+    shadow: 0 6px 20px rgba(242, 165, 65, 0.25)
   button-secondary:
     backgroundColor: "{colors.surface-soft}"
     textColor: "{colors.ink}"
     rounded: "{rounded.md}"
+  card:
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.lg}"
+    padding: 24px
+    shadow: 0 12px 32px rgba(8, 4, 16, 0.35)
+    borderWidth: 1px
+    borderColor: var(--border)
+  input:
+    rounded: "{rounded.md}"
+    height: 40px
+    padding: 0 14px
+  badge:
+    rounded: 999px
+    padding: 2px 10px
   caption:
     textColor: "{colors.ink-muted}"
 ---
@@ -87,6 +103,10 @@ Sora for headings, Manrope for body text.
 ## Layout
 
 Spacious, with content on raised violet cards.
+
+## Elevation & Depth
+
+Glowing. Cards sit on deep shadows; the amber button gives off a warm glow.
 
 ## Shapes
 

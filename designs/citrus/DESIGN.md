@@ -24,6 +24,7 @@ typography:
     fontSize: 48px
     fontWeight: 700
     lineHeight: 1.0
+    letterSpacing: -0.03em
   body-md:
     fontFamily: Space Grotesk
     fontSize: 16px
@@ -56,15 +57,34 @@ components:
   button-primary:
     backgroundColor: "{colors.primary}"
     textColor: "{colors.on-primary}"
-    rounded: "{rounded.md}"
+    rounded: 999px
+    height: 44px
+    padding: 0 22px
+    typography: "{typography.display-lg}"
+    shadow: 3px 3px 0 var(--foreground)
+    borderWidth: 2px
+    borderColor: var(--foreground)
+  button-secondary:
+    backgroundColor: "{colors.surface-soft}"
+    textColor: "{colors.ink}"
+    rounded: 999px
   card:
     backgroundColor: "{colors.surface}"
     textColor: "{colors.ink}"
     rounded: "{rounded.lg}"
-  button-secondary:
-    backgroundColor: "{colors.surface-soft}"
-    textColor: "{colors.ink}"
+    padding: 24px
+    shadow: 5px 5px 0 var(--foreground)
+    borderWidth: 2px
+    borderColor: var(--foreground)
+  input:
     rounded: "{rounded.md}"
+    height: 44px
+    padding: 0 16px
+    borderWidth: 2px
+    borderColor: var(--foreground)
+  badge:
+    rounded: 999px
+    padding: 2px 10px
   caption:
     textColor: "{colors.ink-muted}"
 ---
@@ -87,6 +107,10 @@ Space Grotesk for everything, big and tight in headlines. Space Mono for numbers
 ## Layout
 
 Big type, big blocks, bold contrast. Let one headline own the screen.
+
+## Elevation & Depth
+
+Hard and graphic. Thick outlines and solid offset shadows, like a sticker on a poster.
 
 ## Shapes
 
