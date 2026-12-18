@@ -38,6 +38,14 @@ export function summarize(r: ApplyResult, options: { dryRun?: boolean } = {}): s
         : `${green("✓")} ${bold(r.file)} already wears ${bold(name)}. Nothing to change.`,
   );
 
+  const repairs = r.design.repairs;
+  if (repairs.length > 0) {
+    const kinds = [...new Set(repairs.map((x) => x.message.replace(/^[\w.-]+: /, "")))];
+    lines.push(
+      `  ${dim("File   ")}  fixed ${repairs.length} small ${repairs.length === 1 ? "mistake" : "mistakes"} ${dim(`(${kinds.join(", ")})`)}`,
+    );
+  }
+
   const contrast = r.adjusted === 0 ? "all pairs readable" : `${r.adjusted} adjusted for contrast`;
   lines.push(`  ${dim("Colours")}  light and dark · radius ${r.theme.radius.css} · ${contrast}`);
   const adjusted = adjustedLine(r);

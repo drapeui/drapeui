@@ -30,6 +30,7 @@ Point drapeui at a gallery design, a file or a link:
 npx drapeui apply harbor                                  # from the gallery
 npx drapeui apply ./DESIGN.md                             # your own file
 npx drapeui apply https://example.com/brand/DESIGN.md     # any public file
+npx drapeui apply awesome/linear.app                      # from awesome-design-md
 ```
 
 drapeui finds your stylesheet through `components.json`, writes the theme into one clearly marked block, and installs the fonts it needs. Your components stay as they are. They just start wearing the design.
@@ -88,6 +89,16 @@ npx drapeui lint ./DESIGN.md
 ```
 
 `lint` lists errors, warnings and contrast problems, and exits with 1 when the file can't be applied. It works well in CI for teams that keep their own `DESIGN.md`.
+
+## Designs from awesome-design-md
+
+drapeui reads [awesome-design-md](https://github.com/VoltAgent/awesome-design-md) directly: 130+ DESIGN.md files inspired by brands like Linear, Stripe, Vercel, Notion and Airbnb. Name the folder after `awesome/`:
+
+```sh
+npx drapeui apply awesome/stripe
+```
+
+Over 9 in 10 of them apply as they are. drapeui quietly fixes harmless slips, such as `letterSpacing: 0` without a unit, and says what it fixed.
 
 ## The gallery
 

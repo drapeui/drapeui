@@ -13,6 +13,19 @@ import {
 const fixtures = resolve(import.meta.dirname, "fixtures");
 
 describe("parseSource", () => {
+  it("reads awesome/<name> as a design from awesome-design-md", () => {
+    const url =
+      "https://raw.githubusercontent.com/VoltAgent/awesome-design-md/main/design-md/linear.app/DESIGN.md";
+    expect(parseSource("awesome/linear.app")).toEqual({
+      kind: "collection",
+      collection: "awesome",
+      name: "linear.app",
+      url,
+    });
+    expect(parseSource("awesome:linear.app")).toMatchObject({ kind: "collection", url });
+    expect(parseSource("elsewhere/linear.app")).toMatchObject({ kind: "file" });
+  });
+
   it("treats https links as URLs", () => {
     expect(parseSource("https://example.com/DESIGN.md")).toEqual({
       kind: "url",

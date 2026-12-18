@@ -1,6 +1,6 @@
 ---
 name: drapeui
-description: Restyle a shadcn/ui + Tailwind CSS v4 app from a DESIGN.md with the drapeui CLI, covering colours for light and dark mode, radius, motion, fonts, type scale, and component sizes and depth. Use when the user wants to restyle, re-theme or re-skin their app, mentions a DESIGN.md, names a drapeui gallery design (citrus, dusk, ledger, meadow, nightshift, notebook, paper, slate, sorbet, terminal), or describes a look in words ("make it feel like a printed magazine").
+description: Restyle a shadcn/ui + Tailwind CSS v4 app from a DESIGN.md with the drapeui CLI, covering colours for light and dark mode, radius, motion, fonts, type scale, and component sizes and depth. Use when the user wants to restyle, re-theme or re-skin their app, mentions a DESIGN.md or awesome-design-md, names a drapeui gallery design (citrus, dusk, ledger, meadow, nightshift, notebook, paper, slate, sorbet, terminal), asks for an app that looks like a known product (Linear, Stripe, Vercel…), or describes a look in words ("make it feel like a printed magazine").
 ---
 
 # drapeui
@@ -20,6 +20,7 @@ Check that the project fits:
 1. **Pick the design.**
    - **Gallery name.** If the user named one, use it as is, e.g. `citrus`.
    - **File or URL.** If the user gave a file or a link to a DESIGN.md, use that.
+   - **A brand from awesome-design-md.** [VoltAgent/awesome-design-md](https://github.com/VoltAgent/awesome-design-md) has 130+ DESIGN.md files inspired by brands (Linear, Stripe, Vercel, Notion, Airbnb, Apple, …). Use `awesome/<folder>`, e.g. `awesome/linear.app` or `awesome/stripe`. Folder names are in that repository's `design-md/` directory. A few of its files have no token block, only prose. For those, write a DESIGN.md from the prose and apply that.
    - **A look in words.** Write a DESIGN.md first; see [references/design-md.md](references/design-md.md). Save it as `DESIGN.md` at the project root. If the user didn't ask for something of their own, mention the closest gallery design as an alternative in one line.
 2. **Dry run first, always:**
    ```sh
@@ -64,6 +65,7 @@ Would drape Terminal over app/globals.css
   Parts    buttons 30px, flat · inputs 30px · cards flat, 1px border, padding 16px
 ```
 
+- **File.** "fixed N small mistakes" means drapeui corrected harmless slips in the DESIGN.md before reading it, such as `letterSpacing: 0` without a unit. Nothing to do.
 - **Colours.**
   - drapeui sets every shadcn colour variable for both modes.
   - The "adjusted" line lists the variables whose lightness drapeui shifted to reach WCAG AA (4.5:1 for text; 3:1 for rings and charts).

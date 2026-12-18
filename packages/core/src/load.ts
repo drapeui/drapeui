@@ -11,10 +11,27 @@ export const MAX_DESIGN_BYTES = 1024 * 1024;
 
 const GALLERY_NAME = /^[a-z0-9][a-z0-9-]{0,63}$/;
 
+/**
+ * Community collections drapeui reads directly, by prefix. `awesome/linear.app` is
+ * `design-md/linear.app/DESIGN.md` in VoltAgent/awesome-design-md.
+ */
+export const COLLECTIONS = {
+  awesome: {
+    title: "awesome-design-md",
+    base: "https://raw.githubusercontent.com/VoltAgent/awesome-design-md/main/design-md",
+    browse: "https://github.com/VoltAgent/awesome-design-md/tree/main/design-md",
+  },
+} as const;
+
+export type CollectionName = keyof typeof COLLECTIONS;
+
+const COLLECTION_REF = /^([a-z]+)[/:]([a-z0-9][a-z0-9.-]{0,63})$/;
+
 export type DesignSource =
   | { kind: "file"; path: string }
   | { kind: "url"; url: string }
-  | { kind: "gallery"; name: string; url: string };
+  | { kind: "gallery"; name: string; url: string }
+  | { kind: "collection"; collection: CollectionName; name: string; url: string };
 
 export interface LoadedDesign {
   source: DesignSource;
@@ -37,6 +54,8 @@ export interface LoadOptions extends SourceOptions {
  * - `https://…` is a URL.
  * - A path that exists, or anything with a slash or a `.md` ending, is a file.
  * - A bare lowercase name such as `harbor` is a gallery design.
+ * - `awesome/<name>` (or `awesome:<name>`) is a design from awesome-design-md, unless a
+ *   file or folder with that path exists.
  */
 export function parseSource(input: string, options: SourceOptions = {}): DesignSource {
   const value = input.trim();
@@ -55,6 +74,17 @@ export function parseSource(input: string, options: SourceOptions = {}): DesignS
   }
 
   const path = resolve(options.cwd ?? process.cwd(), value);
+  const ref = value.match(COLLECTION_REF);
+  if (ref?.[1] && ref[1] in COLLECTIONS && !existsSync(path)) {
+    const collection = ref[1] as CollectionName;
+    const name = ref[2] as string;
+    return {
+      kind: "collection",
+      collection,
+      name,
+      url: `${COLLECTIONS[collection].base}/${name}/DESIGN.md`,
+    };
+  }
   if (existsSync(path) || /[\\/]/.test(value) || /\.md$/i.test(value)) {
     return { kind: "file", path };
   }
@@ -117,7 +147,9 @@ async function fetchDesign(
       "SOURCE_NOT_FOUND",
       source.kind === "gallery"
         ? `There's no "${source.name}" design in the gallery yet.`
-        : `Nothing found at ${source.url}`,
+        : source.kind === "collection"
+          ? `There's no "${source.name}" design in ${COLLECTIONS[source.collection].title}. See ${COLLECTIONS[source.collection].browse}`
+          : `Nothing found at ${source.url}`,
     );
   }
   if (!response.ok) {

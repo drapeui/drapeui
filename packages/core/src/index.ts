@@ -42,6 +42,8 @@ export {
   type TypeScale,
 } from "./fonts/scale.js";
 export {
+  COLLECTIONS,
+  type CollectionName,
   type DesignSource,
   GALLERY_BASE_URL,
   type LoadedDesign,
@@ -61,6 +63,7 @@ export {
   renderMotionCss,
   springEasing,
 } from "./motion.js";
+export { type Repair, type Repaired, repairDesign } from "./repair.js";
 export {
   type DesignSystemState,
   type Finding,
