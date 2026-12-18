@@ -1,0 +1,61 @@
+name: Design submission
+description: Propose a design for the gallery, before you open a pull request.
+title: "Design: "
+labels: ["design-submission", "area: gallery"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for sharing a design! Read [the gallery rules](https://github.com/drapeui/drapeui/tree/main/designs#add-a-design) first; it takes two minutes.
+  - type: input
+    id: name
+    attributes:
+      label: Name
+      description: Lower-case kebab case. This is what people type in `drapeui apply <name>`.
+      placeholder: "sea-glass"
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      description: One or two sentences on how the design looks and feels.
+      placeholder: "A cool, glassy interface with frosted surfaces and a teal accent."
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Is it original or inspired by a product?
+      options:
+        - Original
+        - Inspired by a product
+    validations:
+      required: true
+  - type: input
+    id: inspired-by
+    attributes:
+      label: Inspired by
+      description: Only for inspired-by designs. The product whose look it follows.
+  - type: textarea
+    id: design
+    attributes:
+      label: DESIGN.md
+      description: Paste it, or link a gist. Rough is fine; we'll shape it together.
+      render: markdown
+  - type: textarea
+    id: screenshot
+    attributes:
+      label: Screenshot
+      description: Optional. A screenshot of an app wearing the design.
+  - type: checkboxes
+    id: rules
+    attributes:
+      label: Before you send it
+      options:
+        - label: The design is my own work, or written from my own observation of the product it's inspired by. It copies no tokens from another collection.
+          required: true
+        - label: It uses no logos, images or proprietary fonts.
+          required: true
+        - label: I agree to share it under the MIT License.
+          required: true
