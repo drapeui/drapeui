@@ -170,7 +170,7 @@ function report(error: unknown): number {
   }
   console.error(error);
   console.error(
-    "\nThat's a bug in drapeui. Please report it: https://github.com/drapeui/drapeui/issues/new",
+    "\nThat's a bug in drapeui. Please report it: https://github.com/poyrazavsever/drapeui/issues/new",
   );
   return 1;
 }

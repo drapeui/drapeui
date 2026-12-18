@@ -5,7 +5,7 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/drapeui/drapeui.git"
+    "url": "git+https://github.com/poyrazavsever/drapeui.git"
   },
   "packageManager": "pnpm@10.33.2",
   "engines": {

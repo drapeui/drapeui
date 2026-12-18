@@ -2,7 +2,7 @@
 
 A DESIGN.md is YAML front matter (the tokens) followed by Markdown prose (the reasoning). drapeui reads the [DESIGN.md format](https://github.com/google-labs-code/design.md) from Google Labs. This page lists what drapeui uses.
 
-You can start from the template below, or from the closest gallery design at `https://raw.githubusercontent.com/drapeui/drapeui/main/designs/<name>/DESIGN.md` if you can fetch it.
+You can start from the template below, or from the closest gallery design at `https://raw.githubusercontent.com/poyrazavsever/drapeui/main/designs/<name>/DESIGN.md` if you can fetch it.
 
 ## Template
 
