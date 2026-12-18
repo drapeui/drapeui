@@ -1,0 +1,48 @@
+{
+  "name": "drapeui",
+  "version": "0.0.0",
+  "description": "Drape any design over your app. Apply a DESIGN.md to a shadcn/ui project in one command.",
+  "license": "MIT",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/drapeui/drapeui.git",
+    "directory": "packages/cli"
+  },
+  "keywords": [
+    "design-md",
+    "shadcn",
+    "tailwindcss",
+    "theme",
+    "design-tokens",
+    "cli"
+  ],
+  "files": [
+    "dist"
+  ],
+  "bin": {
+    "drapeui": "./dist/cli.mjs"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.mts",
+      "import": "./dist/index.mjs"
+    }
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "tsdown",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@drapeui/core": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "tsdown": "^0.23.10",
+    "vitest": "^5.1.2"
+  }
+}

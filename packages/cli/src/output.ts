@@ -1,0 +1,63 @@
+import { existsSync } from "node:fs";
+import { join } from "node:path";
+import { styleText } from "node:util";
+import type { FontChoice } from "@drapeui/core";
+import type { ApplyResult } from "./apply.js";
+
+const bold = (s: string) => styleText("bold", s);
+const dim = (s: string) => styleText("dim", s);
+const green = (s: string) => styleText("green", s);
+
+/** The install command for the project's package manager, judged by its lockfile. */
+export function installCommand(root: string, packages: string[]): string {
+  const list = packages.join(" ");
+  if (existsSync(join(root, "pnpm-lock.yaml"))) return `pnpm add ${list}`;
+  if (existsSync(join(root, "yarn.lock"))) return `yarn add ${list}`;
+  if (existsSync(join(root, "bun.lock")) || existsSync(join(root, "bun.lockb")))
+    return `bun add ${list}`;
+  return `npm install ${list}`;
+}
+
+function fontLine(choice: FontChoice): string {
+  if (!choice.font) return "system font";
+  if (choice.match === "exact") return choice.font.family;
+  return `${choice.font.family} ${dim(`(for ${choice.requested})`)}`;
+}
+
+export function summarize(r: ApplyResult): string {
+  const name = r.design.name ?? "the design";
+  const lines: string[] = [];
+  lines.push(
+    r.written
+      ? `${green("✓")} Draped ${bold(name)} over ${bold(r.file)}`
+      : `${green("✓")} ${bold(r.file)} already wears ${bold(name)}. Nothing to change.`,
+  );
+
+  const contrast = r.adjusted === 0 ? "all pairs readable" : `${r.adjusted} adjusted for contrast`;
+  lines.push(`  ${dim("Colours")}  light and dark · radius ${r.theme.radius.css} · ${contrast}`);
+  lines.push(`  ${dim("Motion ")}  ${r.motion.preset.name} ${dim(`(${r.motion.preset.reason})`)}`);
+
+  const fonts = [fontLine(r.fonts.sans)];
+  if (r.fonts.heading.font?.family !== r.fonts.sans.font?.family)
+    fonts.push(`headings ${fontLine(r.fonts.heading)}`);
+  if (r.fonts.mono.font) fonts.push(`code ${fontLine(r.fonts.mono)}`);
+  const loader = { fontsource: "self-hosted", google: "Google Fonts", none: "not loaded" }[
+    r.fontLoader
+  ];
+  lines.push(`  ${dim("Fonts  ")}  ${fonts.join(" · ")} ${dim(`· ${loader}`)}`);
+
+  if (r.fontLoader === "google" && r.missingPackages.length > 0) {
+    lines.push(
+      "",
+      `  To self-host the fonts instead: ${bold(installCommand(r.project.root, r.missingPackages))}`,
+      "  then run drapeui apply again.",
+    );
+  }
+  if (r.fontLoader === "fontsource" && r.missingPackages.length > 0) {
+    lines.push(
+      "",
+      `  Install the fonts before you build: ${bold(installCommand(r.project.root, r.missingPackages))}`,
+    );
+  }
+  return lines.join("\n");
+}
