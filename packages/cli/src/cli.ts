@@ -1,17 +1,24 @@
 #!/usr/bin/env node
+import { createInterface } from "node:readline/promises";
 import { parseArgs, styleText } from "node:util";
 import { DrapeError, type FontLoader } from "@drapeui/core";
 import pkg from "../package.json" with { type: "json" };
 import { apply, InvalidDesignError } from "./apply.js";
+import { unifiedDiff } from "./diff.js";
 import { CliError } from "./errors.js";
-import { summarize } from "./output.js";
+import { addToGitignore, isIgnored, markGitignoreAsked, readHistory, undo } from "./history.js";
+import { installCommand, summarize } from "./output.js";
+import { findProject } from "./project.js";
 
 const HELP = `${styleText("bold", "drapeui")} ${pkg.version} · Drape any design over your app.
 
 Usage
   drapeui apply <design>     Apply a gallery design, a DESIGN.md file or an https URL
+  drapeui undo               Put the stylesheet back the way it was before the last apply
+  drapeui undo --list        Show what drapeui has changed
 
 Options
+  --dry-run          Show what apply would change, without writing anything
   --fonts <loader>   auto (default), fontsource, google or none
   --cwd <dir>        Project folder (default: current folder)
   -h, --help         Show this help
@@ -19,7 +26,7 @@ Options
 
 Examples
   drapeui apply harbor
-  drapeui apply ./DESIGN.md
+  drapeui apply ./DESIGN.md --dry-run
   drapeui apply https://example.com/DESIGN.md --fonts google
 `;
 
@@ -32,6 +39,8 @@ export async function main(argv: string[]): Promise<number> {
     options: {
       fonts: { type: "string" },
       cwd: { type: "string" },
+      "dry-run": { type: "boolean" },
+      list: { type: "boolean" },
       help: { type: "boolean", short: "h" },
       version: { type: "boolean", short: "v" },
     },
@@ -46,6 +55,8 @@ export async function main(argv: string[]): Promise<number> {
     console.log(HELP);
     return values.help ? 0 : 1;
   }
+  const cwd = values.cwd ?? process.cwd();
+  if (command === "undo") return runUndo(cwd, values.list === true);
   if (command !== "apply")
     throw new CliError(`Unknown command "${command}". Run drapeui --help to see what's available.`);
   if (!design) throw new CliError("Which design? Try: drapeui apply harbor");
@@ -53,12 +64,86 @@ export async function main(argv: string[]): Promise<number> {
     throw new CliError(`--fonts takes ${LOADERS.join(", ")}.`);
   }
 
+  const dryRun = values["dry-run"] === true;
   const result = await apply(design, {
-    ...(values.cwd ? { cwd: values.cwd } : {}),
+    cwd,
+    write: !dryRun,
     ...(values.fonts ? { fonts: values.fonts as FontLoader | "auto" } : {}),
   });
+
+  if (dryRun) {
+    const diff = unifiedDiff(result.before, result.after, result.file);
+    console.log(
+      diff === ""
+        ? `${result.file} already wears ${result.design.name ?? "this design"}. Nothing would change.`
+        : diff,
+    );
+    if (result.fontLoader === "fontsource" && result.missingPackages.length > 0) {
+      console.log(`\nPackages to install: ${result.missingPackages.join(" ")}`);
+      console.log(`  ${installCommand(result.project.root, result.missingPackages)}`);
+    }
+    console.log(styleText("dim", "\nDry run: nothing was written. Drop --dry-run to apply it."));
+    return 0;
+  }
+
   console.log(summarize(result));
+  if (result.written) {
+    console.log(styleText("dim", "  Changed your mind? drapeui undo"));
+    await offerGitignore(result.project.root);
+  }
   return 0;
+}
+
+async function runUndo(cwd: string, list: boolean): Promise<number> {
+  const { root } = await findProject(cwd);
+  if (list) {
+    const { entries } = await readHistory(root);
+    if (entries.length === 0) {
+      console.log("drapeui hasn't changed this project yet.");
+      return 0;
+    }
+    console.log("Newest first. drapeui undo restores the top one.\n");
+    for (const e of [...entries].reverse()) {
+      console.log(
+        `  ${styleText("dim", e.at.replace("T", " ").slice(0, 19))}  ${styleText("bold", e.design)} → ${e.file}`,
+      );
+    }
+    return 0;
+  }
+  const entry = await undo(root);
+  const { entries } = await readHistory(root);
+  console.log(
+    `${styleText("green", "✓")} Took ${styleText("bold", entry.design)} off ${styleText("bold", entry.file)}.`,
+  );
+  if (entries.length > 0) {
+    console.log(
+      styleText("dim", `  ${entries.length} more to undo; it now wears ${entries.at(-1)?.design}.`),
+    );
+  }
+  return 0;
+}
+
+/** Ask once whether drapeui's backup folder should go in .gitignore. */
+async function offerGitignore(root: string): Promise<void> {
+  if (await isIgnored(root)) return;
+  const history = await readHistory(root);
+  if (history.gitignoreAsked) return;
+  if (!process.stdin.isTTY || !process.stdout.isTTY) {
+    console.log(
+      styleText("dim", "  Backups are in .drapeui/. Add it to .gitignore to keep them out of git."),
+    );
+    return;
+  }
+  const rl = createInterface({ input: process.stdin, output: process.stdout });
+  const answer = (await rl.question("\n  Add .drapeui/ (drapeui's backups) to .gitignore? (Y/n) "))
+    .trim()
+    .toLowerCase();
+  rl.close();
+  await markGitignoreAsked(root);
+  if (answer === "" || answer.startsWith("y")) {
+    await addToGitignore(root);
+    console.log(`  ${styleText("green", "✓")} Added to .gitignore.`);
+  }
 }
 
 function report(error: unknown): number {
