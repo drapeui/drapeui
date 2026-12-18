@@ -79,7 +79,7 @@ describe("mapFonts", () => {
     expect(plan.sans).toMatchObject({
       requested: "Graphik",
       font: { family: "Inter" },
-      weights: [400, 600],
+      weights: [400, 500, 600],
     });
     expect(plan.heading).toMatchObject({
       requested: "Canela",
@@ -108,7 +108,7 @@ describe("mapFonts", () => {
     const out = renderFontCss(plan, "google");
     expect(out.packages).toEqual([]);
     expect(out.imports[0]).toBe(
-      '@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Fraunces:wght@300&family=JetBrains+Mono:wght@400;600&display=swap");',
+      '@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Fraunces:wght@300&family=JetBrains+Mono:wght@400;500;600&display=swap");',
     );
     expect(out.css).toContain("--font-sans: Inter, ui-sans-serif");
   });

@@ -1,0 +1,129 @@
+import { readFile, writeFile } from "node:fs/promises";
+import { relative } from "node:path";
+import {
+  type DesignSource,
+  type Finding,
+  type FontLoader,
+  type FontPlan,
+  loadDesign,
+  type MotionTheme,
+  mapFonts,
+  mapMotion,
+  mapToShadcn,
+  type ResolvedDesign,
+  renderFontCss,
+  renderMotionCss,
+  renderShadcnCss,
+  resolveDesign,
+  SHADCN_COLOR_VARS,
+  type ShadcnTheme,
+} from "@drapeui/core";
+import { CliError } from "./errors.js";
+import { findProject, type Project } from "./project.js";
+import { writeDrapeCss } from "./stylesheet.js";
+
+export interface ApplyOptions {
+  cwd?: string;
+  /** `auto` self-hosts with Fontsource when the packages are installed, else uses Google Fonts. */
+  fonts?: FontLoader | "auto";
+  /** Set to false to compute everything without touching the file. */
+  write?: boolean;
+  fetch?: typeof globalThis.fetch;
+}
+
+export interface ApplyResult {
+  design: ResolvedDesign;
+  source: DesignSource;
+  project: Project;
+  /** Stylesheet path relative to the project root. */
+  file: string;
+  before: string;
+  after: string;
+  written: boolean;
+  theme: ShadcnTheme;
+  motion: MotionTheme;
+  fonts: FontPlan;
+  fontLoader: FontLoader;
+  /** Fontsource packages the design's fonts need. */
+  fontPackages: string[];
+  /** Of those, the ones not in package.json yet. */
+  missingPackages: string[];
+  /** Theme values changed to meet contrast, across both modes. */
+  adjusted: number;
+  /** Declarations taken out of the stylesheet's own :root and .dark blocks. */
+  removed: number;
+  replaced: boolean;
+}
+
+export class InvalidDesignError extends CliError {
+  constructor(
+    readonly designName: string,
+    readonly findings: Finding[],
+  ) {
+    super(`${designName} can't be applied yet.`);
+  }
+}
+
+export async function apply(input: string, options: ApplyOptions = {}): Promise<ApplyResult> {
+  const cwd = options.cwd ?? process.cwd();
+  const project = await findProject(cwd);
+  const loaded = await loadDesign(input, {
+    cwd,
+    ...(options.fetch ? { fetch: options.fetch } : {}),
+  });
+  const design = resolveDesign(
+    loaded.content,
+    loaded.source.kind === "file" ? { filePath: loaded.source.path } : {},
+  );
+  if (!design.valid) {
+    throw new InvalidDesignError(
+      design.name ?? input,
+      design.findings.filter((f) => f.severity === "error"),
+    );
+  }
+
+  const theme = mapToShadcn(design.system);
+  const motion = mapMotion(design);
+  const fonts = mapFonts(design);
+
+  const fontPackages = renderFontCss(fonts, "fontsource").packages;
+  const missingPackages = fontPackages.filter((p) => !project.dependencies.has(p));
+  const requested = options.fonts ?? "auto";
+  const fontLoader: FontLoader =
+    requested === "auto" ? (missingPackages.length === 0 ? "fontsource" : "google") : requested;
+  const fontCss = renderFontCss(fonts, fontLoader);
+
+  const before = await readFile(project.stylesheet, "utf8");
+  const result = writeDrapeCss(before, {
+    imports: fontCss.imports,
+    css: [renderShadcnCss(theme), renderMotionCss(motion), fontCss.css].join("\n"),
+    variables: [...SHADCN_COLOR_VARS, "radius"],
+  });
+
+  const written = options.write !== false && result.content !== before;
+  if (written) await writeFile(project.stylesheet, result.content, "utf8");
+
+  const adjusted = (["light", "dark"] as const).reduce(
+    (n, mode) => n + SHADCN_COLOR_VARS.filter((v) => theme[mode][v].adjusted).length,
+    0,
+  );
+
+  return {
+    design,
+    source: loaded.source,
+    project,
+    file: relative(project.root, project.stylesheet).replace(/\\/g, "/"),
+    before,
+    after: result.content,
+    written,
+    theme,
+    motion,
+    fonts,
+    fontLoader,
+    fontPackages,
+    missingPackages,
+    adjusted,
+    removed: result.removed,
+    replaced: result.replaced,
+  };
+}

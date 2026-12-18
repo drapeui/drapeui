@@ -280,6 +280,8 @@ export function matchFont(
 
 const quote = (family: string) => (/^[a-z-]+$/i.test(family) ? family : `"${family}"`);
 
+const UI_WEIGHTS = [400, 500, 600];
+
 const ROLE_TOKENS: Record<FontRole, RegExp> = {
   sans: /^(body|text|paragraph|base|copy|ui|label)/,
   heading: /^(display|headline|heading|title|h[1-3]\b|hero)/,
@@ -317,10 +319,11 @@ export function mapFonts(design: ResolvedDesign): FontPlan {
       ...new Set(used.map((t) => t.weight).filter((w): w is number => typeof w === "number")),
     ];
     const available = match.font?.weights ?? [];
+    // shadcn/ui itself uses 400, 500 and 600, so those load whatever the design lists;
+    // otherwise browsers fake the bold and it looks smeared.
+    const base = role === "heading" ? [] : UI_WEIGHTS;
     const weights = match.font
-      ? [...new Set((wanted.length ? wanted : [400, 600]).map((w) => nearest(available, w)))].sort(
-          (a, b) => a - b,
-        )
+      ? [...new Set([...base, ...wanted].map((w) => nearest(available, w)))].sort((a, b) => a - b)
       : [];
     return { ...match, weights, token: used[0] ? `typography.${used[0].name}` : undefined };
   };
