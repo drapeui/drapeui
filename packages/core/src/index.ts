@@ -1,3 +1,14 @@
+export {
+  bestText,
+  contrast,
+  ensureContrast,
+  mix,
+  type Oklch,
+  parseHex,
+  toCss,
+  toGamut,
+  toHex,
+} from "./color.js";
 export { DrapeError, type DrapeErrorCode } from "./errors.js";
 export {
   type DesignSource,
@@ -16,3 +27,14 @@ export {
   type ResolveOptions,
   resolveDesign,
 } from "./resolve.js";
+export { renderShadcnCss } from "./theme/css.js";
+export {
+  type Mode,
+  type ModeTheme,
+  mapToShadcn,
+  SHADCN_COLOR_VARS,
+  type ShadcnColorVar,
+  type ShadcnTheme,
+  type Source,
+  type ThemeEntry,
+} from "./theme/shadcn.js";
