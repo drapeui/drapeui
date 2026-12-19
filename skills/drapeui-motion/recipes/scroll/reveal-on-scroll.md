@@ -14,6 +14,7 @@ A section, card or image starts slightly lower, transparent and soft. The first 
 - Feature cards, testimonials, pricing tiers and section headings on a landing page.
 - Starting another recipe, like [split reveal](../text/split-reveal.md), when it scrolls into view.
 - Not for content above the fold that people need right away, or for app screens people use every day. Not for long feeds where every row would animate.
+- Not on every section. When everything fades in, it's a sign of a generated page; reveal the two or three sections where arrival means something.
 
 ## Build it
 

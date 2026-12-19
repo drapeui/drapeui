@@ -11,7 +11,8 @@ A figure starts at zero and climbs to its value the first time it comes into vie
 
 ## Use it for
 
-- A row of headline stats on a landing or about page: users, uptime, revenue.
+- One row of stats lower down a landing or about page, at most once per page.
+- Not above the fold. Stats that count from zero on every visit are a well-known sign of a generated page, and they delay the real number; most stat rows read better with the number simply there.
 - Not for numbers people need to read right away, like prices, balances or table cells. Not for numbers that update live; set those directly.
 
 ## Build it
