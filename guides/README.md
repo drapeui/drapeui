@@ -1,0 +1,42 @@
+# Guides
+
+Field guides to the motion and interaction patterns the web has settled on: what each one is for, when it works, when it doesn't, what it costs, and how to build it well. They're written for people and for coding agents. An agent reads a guide to choose and combine patterns; the [`drapeui-motion`](../skills/drapeui-motion) recipes hold the code.
+
+Every pattern in a guide was **built and tested**, not just described. Each carries a verdict with the date of the test:
+
+- **Works:** use it where the guide says it fits.
+- **Conditional:** works only under the conditions listed.
+- **Doesn't work:** kept in the guide so nobody has to find out again. The reason is written down.
+
+## Guides
+
+| Guide | Patterns |
+| --- | --- |
+| [Scroll](scroll.md) | reveals, parallax, progress, sticky stories, horizontal sections, masks, text highlight, side-ins, mascots, headers, colour by section, stacking cards, drawn lines, rows, scale, numbers, snap, back to top |
+
+More are on the way, one topic at a time: entrances, hover, buttons, text, cards, backgrounds, page transitions, cursors, loading states, and motion styles.
+
+## How patterns are tested
+
+Each pattern runs on its own page of the [showcase app](../apps/showcase) (`/lab/<topic>/<pattern>`), and a Playwright script measures it in **Chromium, Firefox and WebKit**:
+
+| Check | How | Passes when |
+| --- | --- | --- |
+| It moves | samples the element's opacity, transform, clip-path and colour while wheel-scrolling | the look changes with scroll |
+| Layout stability | `layout-shift` entries during the scroll (Chromium) | CLS stays at 0 |
+| Smoothness | frame times during the scroll with the CPU slowed 4× (Chromium) | few frames over 34ms, no long tasks from the pattern |
+| Readable at rest | the element centred on screen, after things settle | fully opaque, not clipped |
+| Reduced motion | `prefers-reduced-motion: reduce` | nothing changes with scroll except what carries information, and content is readable |
+| Phone | 375 × 812 viewport | no sideways overflow, content readable |
+| No JavaScript | the page's scripts blocked (Chromium) | content is still visible |
+| Motion character | calm, lively and springy token values (Chromium) | time-based patterns settle quickly in each |
+
+Run it yourself:
+
+```sh
+pnpm --filter @drapeui/showcase build
+pnpm --filter @drapeui/showcase test-scroll            # every pattern, every browser
+pnpm --filter @drapeui/showcase test-scroll mask        # one pattern
+```
+
+Automated checks can't judge feel. Every guide is also looked at by a person in all three motion characters before its verdicts are written.
