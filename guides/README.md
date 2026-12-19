@@ -13,8 +13,9 @@ Every pattern in a guide was **built and tested**, not just described. Each carr
 | Guide | Patterns |
 | --- | --- |
 | [Scroll](scroll.md) | reveals, parallax, progress, sticky stories, horizontal sections, masks, text highlight, side-ins, mascots, headers, colour by section, stacking cards, drawn lines, rows, scale, numbers, snap, back to top |
+| [Entrance](entrance.md) | hero sequences, fades, blur, scale, lines from behind an edge, word and letter splits, curtain wipes, navigation, logo drawing, badges, cards, `@starting-style`, and two ways it goes wrong |
 
-More are on the way, one topic at a time: entrances, hover, buttons, text, cards, backgrounds, page transitions, cursors, loading states, and motion styles.
+More are on the way, one topic at a time: hover, buttons, text, cards, backgrounds, page transitions, cursors, loading states, and motion styles.
 
 ## How patterns are tested
 
@@ -37,6 +38,7 @@ Run it yourself:
 pnpm --filter @drapeui/showcase build
 pnpm --filter @drapeui/showcase test-scroll            # every pattern, every browser
 pnpm --filter @drapeui/showcase test-scroll mask        # one pattern
+pnpm --filter @drapeui/showcase test-entrance          # entrances: LCP, flashes, late or no JavaScript
 ```
 
 Automated checks can't judge feel. Every guide is also looked at by a person in all three motion characters before its verdicts are written.
