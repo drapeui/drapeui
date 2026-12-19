@@ -1,6 +1,6 @@
 ---
 name: drapeui
-description: Restyle a shadcn/ui + Tailwind CSS v4 app from a DESIGN.md with the drapeui CLI, covering colours for light and dark mode, radius, motion, fonts, type scale, and component sizes and depth. Use when the user wants to restyle, re-theme or re-skin their app, mentions a DESIGN.md or awesome-design-md, names a drapeui gallery design (citrus, dusk, ledger, meadow, nightshift, notebook, paper, slate, sorbet, terminal), asks for an app that looks like a known product (Linear, Stripe, Vercel…), or describes a look in words ("make it feel like a printed magazine").
+description: Restyle a shadcn/ui + Tailwind CSS v4 app from a DESIGN.md with the drapeui CLI, covering colours for light and dark mode, radius, motion, fonts, type scale, and component sizes and depth. Use when the user wants to restyle, re-theme or re-skin their app, mentions a DESIGN.md or awesome-design-md, names a drapeui gallery design (citrus, dusk, harbor, ledger, meadow, nightshift, notebook, paper, slate, sorbet, terminal), asks for an app that looks like a known product (Linear, Stripe, Vercel…), or describes a look in words ("make it feel like a printed magazine").
 ---
 
 # drapeui

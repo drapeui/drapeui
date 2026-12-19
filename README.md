@@ -132,6 +132,8 @@ Or copy [`skills/drapeui`](skills/drapeui) into your project's `.agents/skills/`
 
 **Motion recipes.** A second skill, [`skills/drapeui-motion`](skills/drapeui-motion), is a cookbook of 23 effects: text reveals, counters, magnetic and shimmering buttons, tilting and spotlight cards, scroll reveals, parallax, aurora and grain backgrounds. Your agent copies the component and tunes it to your design, so it feels calm, lively or springy to match. See them live on the showcase app's `/motion` page. It installs with the plugin, or with `npx skills add poyrazavsever/drapeui`.
 
+**Art direction.** A third skill, [`skills/drapeui-direct`](skills/drapeui-direct), gives your agent an art director's judgement. Ask it to "make this premium", "make it less generic" or "make it feel like Stripe", and it reads your page, turns the request into a direction (which hero, which kind of proof, how features are shown, what moves and what doesn't) with a reason and a real-world reference for each choice, then builds it on your drapeui design. It's a catalogue of section variants, component treatments and reference sites, not a component library.
+
 **[`llms.txt`](llms.txt).** A short, current map of the project for language models.
 
 ## Commands
