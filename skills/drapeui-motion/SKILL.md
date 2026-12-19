@@ -5,7 +5,7 @@ description: Add tasteful motion to a React + Tailwind app from a library of rec
 
 # drapeui motion
 
-A cookbook, not a package. Which pattern to use, and when, is in the [guides](../../guides); start with the [scroll guide](../../guides/scroll.md). Each recipe in [`recipes/`](recipes) is one self-contained React component plus the judgement around it: what it's for, when not to use it, how to tune it to the design, and how it behaves with reduced motion. Copy the component into the project, usually `components/motion/<name>.tsx`. Then adapt it.
+A cookbook, not a package. Which pattern to use, and when, is in the [guides](../../guides); start with the [scroll](../../guides/scroll.md) and [entrance](../../guides/entrance.md) guides. Each recipe in [`recipes/`](recipes) is one self-contained React component plus the judgement around it: what it's for, when not to use it, how to tune it to the design, and how it behaves with reduced motion. Copy the component into the project, usually `components/motion/<name>.tsx`. Then adapt it.
 
 ## How to work
 
@@ -46,6 +46,9 @@ A cookbook, not a package. Which pattern to use, and when, is in the [guides](..
 
 | Recipe | Category | What it does |
 | --- | --- | --- |
+| [Enter](recipes/entrance/enter.md) | entrance | What plays as a page first opens: fade, rise, blur, scale, drop, curtain or pop, in sequence. |
+| [Enter lines](recipes/entrance/enter-lines.md) | entrance | A headline whose lines slide up from behind an invisible edge, one after another. |
+| [Draw on load](recipes/entrance/draw-on-load.md) | entrance | A mark or icon that draws its outline as the page opens, then optionally fills in. |
 | [Count up](recipes/text/count-up.md) | text | A number that counts up to its value when it scrolls into view, without shifting the layout. |
 | [Rotating words](recipes/text/rotating-words.md) | text | One word in a sentence cycles through alternatives, each sliding up into place. |
 | [Scramble](recipes/text/scramble.md) | text | Text that resolves from random glyphs into the real words, left to right, on mount or on hover. |
