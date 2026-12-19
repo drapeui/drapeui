@@ -20,12 +20,12 @@ const css = `
     transform var(--dui-duration-slow, 420ms) var(--dui-ease-spring, cubic-bezier(0.2, 0.8, 0.2, 1));
   transition-delay: calc(min(var(--i), var(--stagger-cap, 12)) * var(--stagger-step, var(--dui-stagger, 40ms)));
 }
-.drape-stagger-list:not([data-shown]) > .drape-stagger-item {
+.drape-stagger-list[data-pending]:not([data-shown]) > .drape-stagger-item {
   opacity: 0;
   transform: translateY(var(--stagger-distance, 12px)) scale(var(--stagger-scale, 0.96));
 }
 @media (prefers-reduced-motion: reduce) {
-  .drape-stagger-list:not([data-shown]) > .drape-stagger-item {
+  .drape-stagger-list[data-pending]:not([data-shown]) > .drape-stagger-item {
     opacity: 1;
     transform: none;
   }
@@ -63,6 +63,10 @@ export function StaggerList({
     if (!el) return;
     const show = () => el.setAttribute("data-shown", "");
     if (typeof IntersectionObserver === "undefined") return show();
+    // Hidden only once the script runs, and never when already on screen: the list stays
+    // readable if JavaScript is slow, fails or is off.
+    if (el.getBoundingClientRect().top < window.innerHeight) return show();
+    el.setAttribute("data-pending", "");
     const observer = new IntersectionObserver(
       (entries) => {
         if (entries.some((e) => e.isIntersecting)) {

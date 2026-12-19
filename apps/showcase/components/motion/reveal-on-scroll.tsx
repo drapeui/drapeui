@@ -4,7 +4,9 @@ import { type CSSProperties, type ElementType, type ReactNode, useEffect, useRef
 
 /**
  * Fades and rises its content into place the first time it scrolls into view.
- * Pass `index` to stagger siblings that enter together.
+ * Pass `index` to stagger siblings that enter together. Content is only hidden once the
+ * script has run, and never when it's already on screen, so the page stays readable if
+ * JavaScript is slow, fails or is off.
  */
 const css = `
 .drape-reveal-on-scroll {
@@ -14,13 +16,13 @@ const css = `
     filter var(--dui-duration-slow, 420ms) var(--dui-ease-out, cubic-bezier(0.16, 1, 0.3, 1));
   transition-delay: calc(var(--reveal-index, 0) * var(--dui-stagger, 40ms));
 }
-.drape-reveal-on-scroll:not([data-shown]) {
+.drape-reveal-on-scroll[data-pending]:not([data-shown]) {
   opacity: 0;
   transform: translateY(var(--reveal-distance, 16px));
   filter: blur(var(--reveal-blur, 4px));
 }
 @media (prefers-reduced-motion: reduce) {
-  .drape-reveal-on-scroll:not([data-shown]) {
+  .drape-reveal-on-scroll[data-pending]:not([data-shown]) {
     opacity: 1;
     transform: none;
     filter: none;
@@ -58,6 +60,9 @@ export function RevealOnScroll({
     if (!el) return;
     const show = () => el.setAttribute("data-shown", "");
     if (typeof IntersectionObserver === "undefined") return show();
+    // Already on screen when the script arrives: leave it alone rather than hide and replay it.
+    if (el.getBoundingClientRect().top < window.innerHeight) return show();
+    el.setAttribute("data-pending", "");
     const observer = new IntersectionObserver(
       (entries) => {
         if (entries.some((e) => e.isIntersecting)) {

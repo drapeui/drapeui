@@ -27,8 +27,9 @@ CSS scroll-driven animations (`animation-timeline: scroll()`) drive the bar, so 
 import { useEffect, useRef } from "react";
 
 /**
- * A thin bar that fills as the reader scrolls. CSS scroll-driven animations do the work;
- * a small scroll listener stands in where they aren't supported.
+ * A thin bar that fills as the reader scrolls, over a faint track so it reads as progress
+ * and not as a stray border. CSS scroll-driven animations do the work; a small scroll
+ * listener stands in where they aren't supported.
  */
 const css = `
 @keyframes drape-scroll-progress {
@@ -54,22 +55,27 @@ interface ScrollProgressProps {
    * its parent, which must be the scrolling element (place the bar as its first child).
    */
   scroller?: "page" | "parent";
-  /** Bar thickness, e.g. "3px". */
+  /** Bar thickness, e.g. "4px". */
   height?: string;
+  /** Classes for the filled bar. */
   className?: string;
+  /** Classes for the track behind it. Pass "bg-transparent" for no track. */
+  trackClassName?: string;
 }
 
 export function ScrollProgress({
   scroller = "page",
-  height = "3px",
+  height = "4px",
   className = "bg-primary",
+  trackClassName = "bg-primary/15",
 }: ScrollProgressProps) {
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const bar = ref.current;
     if (!bar || CSS.supports("animation-timeline: scroll()")) return;
-    const box = scroller === "page" ? document.documentElement : bar.parentElement;
+    const box =
+      scroller === "page" ? document.documentElement : (bar.parentElement?.parentElement ?? null);
     const target: HTMLElement | Window | null = scroller === "page" ? window : box;
     if (!box || !target) return;
     let frame = 0;
@@ -93,17 +99,20 @@ export function ScrollProgress({
 
   return (
     <div
-      ref={ref}
       aria-hidden
-      data-scroller={scroller}
-      className={`drape-scroll-progress pointer-events-none top-0 z-50 ${
+      className={`pointer-events-none top-0 z-50 ${
         scroller === "page" ? "fixed inset-x-0" : "sticky w-full"
-      } ${className}`}
+      } ${trackClassName}`}
       style={{ height }}
     >
       <style href="drapeui-scroll-progress" precedence="drapeui">
         {css}
       </style>
+      <div
+        ref={ref}
+        data-scroller={scroller}
+        className={`drape-scroll-progress h-full ${className}`}
+      />
     </div>
   );
 }
@@ -124,7 +133,10 @@ export function ScrollProgress({
 
 | Knob | Calm | Lively | Springy |
 | --- | --- | --- | --- |
-| `height` | `2px` | `3px` | `4px` |
+| `height` | `3px` | `4px` | `5px` |
+| `trackClassName` | `bg-transparent` | `bg-primary/15` | `bg-primary/20` |
+
+- **Track:** keep a faint track behind the bar. In testing, a bare bar along the top edge read as a stray border, not as progress.
 | `className` | `bg-muted-foreground/40` | `bg-primary` | `bg-primary` with rounded end |
 
 - **Timing:** it tracks the scroll position exactly, so there's no duration to tune.

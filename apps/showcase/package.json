@@ -6,7 +6,8 @@
     "build": "next build",
     "start": "next start",
     "try-designs": "node scripts/try-designs.mjs",
-    "sync-recipes": "node scripts/sync-recipes.mjs"
+    "sync-recipes": "node scripts/sync-recipes.mjs",
+    "test-scroll": "node scripts/test-scroll.mjs"
   },
   "dependencies": {
     "@base-ui/react": "^1.10.0",

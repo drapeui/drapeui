@@ -5,7 +5,7 @@ description: Add tasteful motion to a React + Tailwind app from a library of rec
 
 # drapeui motion
 
-A cookbook, not a package. Each recipe in [`recipes/`](recipes) is one self-contained React component plus the judgement around it: what it's for, when not to use it, how to tune it to the design, and how it behaves with reduced motion. Copy the component into the project, usually `components/motion/<name>.tsx`. Then adapt it.
+A cookbook, not a package. Which pattern to use, and when, is in the [guides](../../guides); start with the [scroll guide](../../guides/scroll.md). Each recipe in [`recipes/`](recipes) is one self-contained React component plus the judgement around it: what it's for, when not to use it, how to tune it to the design, and how it behaves with reduced motion. Copy the component into the project, usually `components/motion/<name>.tsx`. Then adapt it.
 
 ## How to work
 
@@ -66,6 +66,22 @@ A cookbook, not a package. Each recipe in [`recipes/`](recipes) is one self-cont
 | [Reveal on scroll](recipes/scroll/reveal-on-scroll.md) | scroll | Content that fades and rises into place the first time it scrolls into view. |
 | [Scroll progress](recipes/scroll/scroll-progress.md) | scroll | A thin bar at the top that fills as the reader scrolls through the page. |
 | [Stagger list](recipes/scroll/stagger-list.md) | scroll | A list or grid whose items enter one after another when it scrolls into view. |
+| [Sticky story](recipes/scroll/sticky-story.md) | scroll | Text steps scroll past while one visual stays pinned beside them and changes with each step. |
+| [Horizontal scroll](recipes/scroll/horizontal-scroll.md) | scroll | A row of panels that slides sideways while the page scrolls down. |
+| [Mask reveal](recipes/scroll/mask-reveal.md) | scroll | An image that opens out of a smaller rounded window as it scrolls into view. |
+| [Highlight text](recipes/scroll/highlight-text.md) | scroll | A statement whose words brighten, or rise out of a blur, while it holds in the middle. |
+| [Shrinking header](recipes/scroll/shrinking-header.md) | scroll | A sticky header that tightens and gains a blurred background after a little scroll. |
+| [Section colour](recipes/scroll/section-color.md) | scroll | The page's colours change as each section reaches the middle of the screen. |
+| [Scroll scale](recipes/scroll/scroll-scale.md) | scroll | A product frame that tilts up and grows to full size as it scrolls into view. |
+| [Scroll counter](recipes/scroll/scroll-counter.md) | scroll | A number that climbs with the scroll position instead of time. |
+| [Snap sections](recipes/scroll/snap-sections.md) | scroll | Full-screen sections that settle into place when scrolling stops. |
+| [In from the sides](recipes/scroll/side-in.md) | scroll | Pictures and objects that slide in from the left or right and straighten as they land. |
+| [Mascot peek](recipes/scroll/mascot-peek.md) | scroll | A mascot that peeks into a section from its edge, then ducks back out. |
+| [Smart header](recipes/scroll/smart-header.md) | scroll | A header that hides while scrolling down and comes back on the way up. |
+| [Stack cards](recipes/scroll/stack-cards.md) | scroll | Cards that pin and pile up, the ones underneath shrinking back. |
+| [Draw path](recipes/scroll/draw-path.md) | scroll | A line that draws itself, its tip level with the middle of the screen. |
+| [Scroll rows](recipes/scroll/scroll-rows.md) | scroll | Rows of big words that slide in opposite directions while scrolling. |
+| [Back to top](recipes/scroll/back-to-top.md) | scroll | A round button with a progress ring that appears after a screen of scrolling. |
 | [Aurora](recipes/background/aurora.md) | background | Soft blobs of the theme's colours drifting slowly behind a hero. |
 | [Grain](recipes/background/grain.md) | background | A fine film-grain texture over a surface, optionally flickering like film. |
 | [Grid pattern](recipes/background/grid-pattern.md) | background | A faint line or dot grid behind a section, fading out toward the edges. |
