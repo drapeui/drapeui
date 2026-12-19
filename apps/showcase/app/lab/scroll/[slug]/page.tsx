@@ -1,5 +1,5 @@
 import { notFound } from "next/navigation";
-import { MotionSwitcher } from "../motion-switcher";
+import { MotionSwitcher } from "../../motion-switcher";
 import { PATTERNS } from "../patterns";
 
 export function generateStaticParams() {
