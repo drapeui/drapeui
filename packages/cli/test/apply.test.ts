@@ -1,4 +1,4 @@
-import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { stripVTControlCharacters } from "node:util";
@@ -62,10 +62,18 @@ describe("apply", () => {
     expect(css).toContain("--radius: 0.875rem;");
     expect(css).toContain("@utility drape-press");
     expect(css).toContain("--font-sans:");
-    // Nunito Sans isn't installed, so fonts come from Google Fonts for now.
-    expect(result.fontLoader).toBe("google");
+    // Nunito Sans isn't installed yet: drapeui self-hosts it and the CLI installs the package.
+    expect(result.fontLoader).toBe("fontsource");
     expect(result.missingPackages).toEqual(["@fontsource-variable/nunito-sans"]);
-    expect(css).toContain("fonts.googleapis.com");
+    expect(css).toContain('@import "@fontsource-variable/nunito-sans"');
+  });
+
+  it("loads fonts from Google when there's no package.json to install into", async () => {
+    const dir = project();
+    rmSync(join(dir, "package.json"));
+    const result = await apply(harbor, { cwd: dir });
+    expect(result.fontLoader).toBe("google");
+    expect(readFileSync(join(dir, "app/globals.css"), "utf8")).toContain("fonts.googleapis.com");
   });
 
   it("self-hosts fonts once the packages are installed", async () => {
