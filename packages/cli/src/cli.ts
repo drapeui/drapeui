@@ -1,12 +1,15 @@
 #!/usr/bin/env node
 import { createInterface } from "node:readline/promises";
 import { parseArgs, styleText } from "node:util";
-import { DrapeError, type FontLoader } from "@drapeui/core";
+import { DrapeError, type FontLoader, loadDesign, resolveDesign } from "@drapeui/core";
 import pkg from "../package.json" with { type: "json" };
 import { apply, InvalidDesignError } from "./apply.js";
 import { unifiedDiff } from "./diff.js";
 import { CliError } from "./errors.js";
+import { explain } from "./explain.js";
 import { addToGitignore, isIgnored, markGitignoreAsked, readHistory, undo } from "./history.js";
+import { installCommand, installPackages } from "./install.js";
+import { formatLint } from "./lint.js";
 import { summarize } from "./output.js";
 import { findProject } from "./project.js";
 
@@ -16,10 +19,13 @@ Usage
   drapeui apply <design>     Apply a gallery design, a DESIGN.md file or an https URL
   drapeui undo               Put the stylesheet back the way it was before the last apply
   drapeui undo --list        Show what drapeui has changed
+  drapeui lint <design>      Check a DESIGN.md and list its problems
 
 Options
   --dry-run          Show what apply would change, without writing anything
+  --explain          Say where every value came from and what was adjusted
   --fonts <loader>   auto (default), fontsource, google or none
+  --no-install       Print the font install command instead of running it
   --cwd <dir>        Project folder (default: current folder)
   -h, --help         Show this help
   -v, --version      Show the version
@@ -28,6 +34,7 @@ Examples
   drapeui apply harbor
   drapeui apply ./DESIGN.md --dry-run
   drapeui apply https://example.com/DESIGN.md --fonts google
+  drapeui lint ./DESIGN.md
 `;
 
 const LOADERS = ["auto", "fontsource", "google", "none"];
@@ -40,6 +47,8 @@ export async function main(argv: string[]): Promise<number> {
       fonts: { type: "string" },
       cwd: { type: "string" },
       "dry-run": { type: "boolean" },
+      explain: { type: "boolean" },
+      "no-install": { type: "boolean" },
       list: { type: "boolean" },
       help: { type: "boolean", short: "h" },
       version: { type: "boolean", short: "v" },
@@ -57,6 +66,7 @@ export async function main(argv: string[]): Promise<number> {
   }
   const cwd = values.cwd ?? process.cwd();
   if (command === "undo") return runUndo(cwd, values.list === true);
+  if (command === "lint") return runLint(cwd, design);
   if (command !== "apply")
     throw new CliError(`Unknown command "${command}". Run drapeui --help to see what's available.`);
   if (!design) throw new CliError("Which design? Try: drapeui apply harbor");
@@ -79,16 +89,44 @@ export async function main(argv: string[]): Promise<number> {
         : diff,
     );
     console.log(`\n${summarize(result, { dryRun: true })}`);
+    if (values.explain) console.log(`\n${explain(result)}`);
     console.log(styleText("dim", "\nDry run: nothing was written. Drop --dry-run to apply it."));
     return 0;
   }
 
-  console.log(summarize(result));
+  const install =
+    result.written &&
+    values["no-install"] !== true &&
+    result.fontLoader === "fontsource" &&
+    result.missingPackages.length > 0;
+  console.log(summarize(result, { installing: install }));
+  if (values.explain) console.log(`\n${explain(result)}`);
+  if (install) {
+    const command = installCommand(result.project.root, result.missingPackages);
+    console.log(styleText("dim", `\n  Installing the fonts: ${command}`));
+    if (!installPackages(result.project.root, result.missingPackages)) {
+      console.error(
+        styleText("yellow", `\n  ! The font install didn't finish. Run it yourself: ${command}`),
+      );
+      console.error("    Or load the fonts from Google instead: drapeui apply … --fonts google");
+    }
+  }
   if (result.written) {
     console.log(styleText("dim", "  Changed your mind? drapeui undo"));
     await offerGitignore(result.project.root);
   }
   return 0;
+}
+
+async function runLint(cwd: string, design: string | undefined): Promise<number> {
+  if (!design) throw new CliError("Which design? Try: drapeui lint ./DESIGN.md");
+  const loaded = await loadDesign(design, { cwd });
+  const resolved = resolveDesign(
+    loaded.content,
+    loaded.source.kind === "file" ? { filePath: loaded.source.path } : {},
+  );
+  console.log(formatLint(resolved, design));
+  return resolved.valid ? 0 : 1;
 }
 
 async function runUndo(cwd: string, list: boolean): Promise<number> {

@@ -1,22 +1,11 @@
-import { existsSync } from "node:fs";
-import { join } from "node:path";
 import { styleText } from "node:util";
 import type { FontChoice } from "@drapeui/core";
 import type { ApplyResult } from "./apply.js";
+import { installCommand } from "./install.js";
 
 const bold = (s: string) => styleText("bold", s);
 const dim = (s: string) => styleText("dim", s);
 const green = (s: string) => styleText("green", s);
-
-/** The install command for the project's package manager, judged by its lockfile. */
-export function installCommand(root: string, packages: string[]): string {
-  const list = packages.join(" ");
-  if (existsSync(join(root, "pnpm-lock.yaml"))) return `pnpm add ${list}`;
-  if (existsSync(join(root, "yarn.lock"))) return `yarn add ${list}`;
-  if (existsSync(join(root, "bun.lock")) || existsSync(join(root, "bun.lockb")))
-    return `bun add ${list}`;
-  return `npm install ${list}`;
-}
 
 function fontLine(choice: FontChoice): string {
   if (!choice.font) return "system font";
@@ -24,7 +13,13 @@ function fontLine(choice: FontChoice): string {
   return `${choice.font.family} ${dim(`(for ${choice.requested})`)}`;
 }
 
-export function summarize(r: ApplyResult, options: { dryRun?: boolean } = {}): string {
+export interface SummaryOptions {
+  dryRun?: boolean;
+  /** The CLI is about to install the missing font packages itself. */
+  installing?: boolean;
+}
+
+export function summarize(r: ApplyResult, options: SummaryOptions = {}): string {
   const name = r.design.name ?? "the design";
   const lines: string[] = [];
   const changes = r.after !== r.before;
@@ -74,10 +69,10 @@ export function summarize(r: ApplyResult, options: { dryRun?: boolean } = {}): s
     );
   }
   if (r.fontLoader === "fontsource" && r.missingPackages.length > 0) {
-    lines.push(
-      "",
-      `  Install the fonts before you build: ${bold(installCommand(r.project.root, r.missingPackages))}`,
-    );
+    const command = bold(installCommand(r.project.root, r.missingPackages));
+    if (options.dryRun) lines.push("", `  Would install the fonts: ${command}`);
+    else if (!options.installing)
+      lines.push("", `  Install the fonts before you build: ${command}`);
   }
   return lines.join("\n");
 }

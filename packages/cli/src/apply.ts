@@ -1,5 +1,6 @@
+import { existsSync } from "node:fs";
 import { readFile, writeFile } from "node:fs/promises";
-import { relative } from "node:path";
+import { join, relative } from "node:path";
 import {
   type ComponentPlan,
   type DesignSource,
@@ -32,7 +33,10 @@ import { writeDrapeCss } from "./stylesheet.js";
 
 export interface ApplyOptions {
   cwd?: string;
-  /** `auto` self-hosts with Fontsource when the packages are installed, else uses Google Fonts. */
+  /**
+   * `auto` self-hosts with Fontsource (the CLI installs the packages), and uses Google Fonts
+   * only for a folder with no package.json to install into.
+   */
   fonts?: FontLoader | "auto";
   /** Set to false to compute everything without touching the file. */
   write?: boolean;
@@ -107,7 +111,11 @@ export async function apply(input: string, options: ApplyOptions = {}): Promise<
   const missingPackages = fontPackages.filter((p) => !project.dependencies.has(p));
   const requested = options.fonts ?? "auto";
   const fontLoader: FontLoader =
-    requested === "auto" ? (missingPackages.length === 0 ? "fontsource" : "google") : requested;
+    requested === "auto"
+      ? existsSync(join(project.root, "package.json"))
+        ? "fontsource"
+        : "google"
+      : requested;
   const fontCss = renderFontCss(fonts, fontLoader);
 
   const before = await readFile(project.stylesheet, "utf8");

@@ -26,7 +26,7 @@ npx drapeui apply harbor
 ```
 
 > [!NOTE]
-> drapeui is heading for its first release. Follow [the v0.1 roadmap](https://github.com/poyrazavsever/drapeui/issues/36) to see what's left, or pick something up.
+> drapeui is heading for its first release, and the `drapeui` package isn't on npm yet. Until it is, run the CLI from a clone: `pnpm install && pnpm build`, then `node packages/cli/dist/cli.mjs apply harbor`. Follow [the v0.1 roadmap](https://github.com/poyrazavsever/drapeui/issues/36) to see what's left, or pick something up.
 
 ## Apply a design
 
@@ -132,7 +132,7 @@ Or copy [`skills/drapeui`](skills/drapeui) into your project's `.agents/skills/`
 
 **Motion recipes.** A second skill, [`skills/drapeui-motion`](skills/drapeui-motion), is a cookbook of 23 effects: text reveals, counters, magnetic and shimmering buttons, tilting and spotlight cards, scroll reveals, parallax, aurora and grain backgrounds. Your agent copies the component and tunes it to your design, so it feels calm, lively or springy to match. See them live on the showcase app's `/motion` page. It installs with the plugin, or with `npx skills add poyrazavsever/drapeui`.
 
-**`llms.txt`.** A short, current map of the project for language models.
+**[`llms.txt`](llms.txt).** A short, current map of the project for language models.
 
 ## Commands
 
@@ -141,7 +141,7 @@ Or copy [`skills/drapeui`](skills/drapeui) into your project's `.agents/skills/`
 | `drapeui apply <design>`   | Apply a gallery design, file or URL                                 |
 | `--dry-run`                | Show the change without writing it                                  |
 | `--explain`                | Say where every value came from and what was adjusted               |
-| `--fonts <loader>`         | `fontsource` (default), `google` or `none`                          |
+| `--fonts <loader>`         | `fontsource` (the default), `google` or `none`                      |
 | `--no-install`             | Print the font install command instead of running it                |
 | `drapeui undo`             | Restore the stylesheet from before the last apply                   |
 | `drapeui lint <design>`    | Check a DESIGN.md                                                   |

@@ -52,6 +52,10 @@ Check that the project fits:
 | `--fonts google` | The user doesn't want npm font packages. It loads fonts from Google Fonts. |
 | `--fonts none` | The project already loads its fonts. |
 | `--cwd <dir>` | The app is in a subfolder, e.g. a monorepo's `apps/web`. |
+| `--no-install` | You want to install the font packages yourself. drapeui prints the command instead of running it. |
+| `--explain` | The user asks why a colour or font was chosen. It lists where every value came from. |
+
+To check a DESIGN.md you wrote before applying it, run `npx drapeui lint ./DESIGN.md`. It exits with 1 when the file can't be applied.
 
 ## Reading the report
 
