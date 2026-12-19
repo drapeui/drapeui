@@ -8,7 +8,8 @@
     "try-designs": "node scripts/try-designs.mjs",
     "sync-recipes": "node scripts/sync-recipes.mjs",
     "test-scroll": "node scripts/test-scroll.mjs",
-    "test-entrance": "node scripts/test-entrance.mjs"
+    "test-entrance": "node scripts/test-entrance.mjs",
+    "test-hover": "node scripts/test-hover.mjs"
   },
   "dependencies": {
     "@base-ui/react": "^1.10.0",

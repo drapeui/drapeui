@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { isPreset, LAB_PRESETS, type LabPresetName, presetCss } from "../motion-presets";
+import { isPreset, LAB_PRESETS, type LabPresetName, presetCss } from "./motion-presets";
 
 /** Lets a person feel each pattern in the three motion characters. Lab only. */
 export function MotionSwitcher() {

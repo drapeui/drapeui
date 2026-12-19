@@ -5,7 +5,7 @@ description: Add tasteful motion to a React + Tailwind app from a library of rec
 
 # drapeui motion
 
-A cookbook, not a package. Which pattern to use, and when, is in the [guides](../../guides); start with the [scroll](../../guides/scroll.md) and [entrance](../../guides/entrance.md) guides. Each recipe in [`recipes/`](recipes) is one self-contained React component plus the judgement around it: what it's for, when not to use it, how to tune it to the design, and how it behaves with reduced motion. Copy the component into the project, usually `components/motion/<name>.tsx`. Then adapt it.
+A cookbook, not a package. Which pattern to use, and when, is in the [guides](../../guides); start with the [scroll](../../guides/scroll.md), [entrance](../../guides/entrance.md) and [hover](../../guides/hover.md) guides. Each recipe in [`recipes/`](recipes) is one self-contained React component plus the judgement around it: what it's for, when not to use it, how to tune it to the design, and how it behaves with reduced motion. Copy the component into the project, usually `components/motion/<name>.tsx`. Then adapt it.
 
 ## How to work
 
@@ -49,6 +49,15 @@ A cookbook, not a package. Which pattern to use, and when, is in the [guides](..
 | [Enter](recipes/entrance/enter.md) | entrance | What plays as a page first opens: fade, rise, blur, scale, drop, curtain or pop, in sequence. |
 | [Enter lines](recipes/entrance/enter-lines.md) | entrance | A headline whose lines slide up from behind an invisible edge, one after another. |
 | [Draw on load](recipes/entrance/draw-on-load.md) | entrance | A mark or icon that draws its outline as the page opens, then optionally fills in. |
+| [Link underline](recipes/hover/link-underline.md) | hover | A text link whose underline draws in on hover and focus: from the left, from the centre, or as a highlighter stroke. |
+| [Text roll](recipes/hover/text-roll.md) | hover | A label whose letters roll up one after another on hover and focus, and a fresh copy rolls in. |
+| [Hover zoom](recipes/hover/hover-zoom.md) | hover | A picture that slowly pushes in inside its frame on hover and focus, optionally from black and white to colour. |
+| [Hover caption](recipes/hover/hover-caption.md) | hover | A picture whose caption slides up over its lower edge on hover and focus, and is always shown on touch screens. |
+| [Nav pill](recipes/hover/nav-pill.md) | hover | A soft pill that glides to whichever link is under the pointer or has keyboard focus. |
+| [Dim others](recipes/hover/dim-others.md) | hover | A list or grid where hovering one item fades the others back so it stands out. |
+| [Row actions](recipes/hover/row-actions.md) | hover | Secondary actions that fade in on a row on hover and focus, and are always shown on touch screens. |
+| [Hover preview](recipes/hover/hover-preview.md) | hover | A list of links where resting on one shows a picture of it beside the pointer, trailing it. |
+| [Border draw](recipes/hover/border-draw.md) | hover | A box whose border draws itself around the edge on hover and keyboard focus. |
 | [Count up](recipes/text/count-up.md) | text | A number that counts up to its value when it scrolls into view, without shifting the layout. |
 | [Rotating words](recipes/text/rotating-words.md) | text | One word in a sentence cycles through alternatives, each sliding up into place. |
 | [Scramble](recipes/text/scramble.md) | text | Text that resolves from random glyphs into the real words, left to right, on mount or on hover. |
